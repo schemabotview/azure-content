@@ -1,0 +1,889 @@
+{
+  "concept": "Azure",
+  "design": "DESIGN.md",
+  "scenes": [
+    {
+      "id": "azure-fundamentals",
+      "title": "Azure Foundations — the cloud, end to end",
+      "status": "built"
+    },
+    {
+      "id": "azure-identity-governance",
+      "title": "Azure Identity & Governance — Entra, scope & RBAC",
+      "status": "built"
+    },
+    {
+      "id": "azure-network-traffic",
+      "title": "Azure Network Traffic — Front Door → VNet (NSG vs ASG)",
+      "status": "built"
+    }
+  ],
+  "presentations": [
+    {
+      "id": "01-cloud-and-azure-foundations",
+      "title": "Cloud & Azure Foundations",
+      "notebook": "notebooks/01-cloud-and-azure-foundations.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "Cloud service models",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook",
+          "highlight": [
+            "azf-svc-saas",
+            "azf-svc-paas",
+            "azf-svc-iaas"
+          ],
+          "focus": "azf-service-models"
+        },
+        {
+          "heading": "Shared responsibility",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "highlight": [
+            "azf-svc-you",
+            "azf-service-models"
+          ],
+          "focus": "azf-service-models"
+        },
+        {
+          "heading": "Azure Resource Manager — the control plane",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "highlight": [
+            "azf-connecting",
+            "azf-conn-apis"
+          ],
+          "focus": "azf-connecting"
+        },
+        {
+          "heading": "The resource hierarchy",
+          "scene": "azure-fundamentals",
+          "spine": false,
+          "highlight": [
+            "azf-conn-apis"
+          ],
+          "focus": "azf-connecting"
+        },
+        {
+          "heading": "Regions, geographies, and availability zones",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "highlight": [
+            "azf-geography",
+            "azf-region",
+            "azf-az-a",
+            "azf-az-b",
+            "azf-az-c"
+          ],
+          "focus": "azf-global-infra"
+        },
+        {
+          "heading": "Sovereign clouds",
+          "scene": "azure-fundamentals",
+          "spine": false,
+          "highlight": [
+            "azf-global-infra"
+          ],
+          "focus": "azf-global-infra"
+        },
+        {
+          "heading": "Edge and hybrid extensions",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "highlight": [
+            "azf-dep-hybrid",
+            "azf-dep-private"
+          ],
+          "focus": "azf-deployment-models"
+        },
+        {
+          "heading": "Choosing a region",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "highlight": [
+            "azf-region"
+          ],
+          "focus": "azf-region"
+        }
+      ]
+    },
+    {
+      "id": "02-identity-governance-and-access",
+      "title": "Identity, Governance & Access",
+      "notebook": "notebooks/02-identity-governance-and-access.ipynb",
+      "defaultScene": "azure-identity-governance",
+      "sections": [
+        {
+          "heading": "Microsoft Entra ID",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "role": "hook",
+          "highlight": [
+            "azid-entra-col"
+          ],
+          "focus": "azid-entra-col"
+        },
+        {
+          "heading": "Users and groups",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-users",
+            "azid-groups",
+            "azid-guests"
+          ],
+          "focus": "azid-human-principals"
+        },
+        {
+          "heading": "App registrations, service principals & managed identities",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-app-reg",
+            "azid-sp",
+            "azid-sys-mi",
+            "azid-ua-mi"
+          ],
+          "focus": "azid-workload-principals"
+        },
+        {
+          "heading": "Conditional Access and MFA",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-cond-access",
+            "azid-pim"
+          ],
+          "focus": "azid-signin-plane"
+        },
+        {
+          "heading": "External identities — B2B and B2C",
+          "scene": "azure-identity-governance",
+          "spine": false,
+          "highlight": [
+            "azid-b2b"
+          ],
+          "focus": "azid-hybrid-sources"
+        },
+        {
+          "heading": "Hybrid identity — Entra Connect",
+          "scene": "azure-identity-governance",
+          "spine": false,
+          "highlight": [
+            "azid-entra-connect"
+          ],
+          "focus": "azid-hybrid-sources"
+        },
+        {
+          "heading": "RBAC — the authorization model",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-rbac-role",
+            "azid-rbac-principal",
+            "azid-rbac-scope"
+          ],
+          "focus": "azid-rbac-assign"
+        },
+        {
+          "heading": "Built-in roles and custom roles",
+          "scene": "azure-identity-governance",
+          "spine": false,
+          "highlight": [
+            "azid-rbac-role"
+          ],
+          "focus": "azid-rbac-assign"
+        },
+        {
+          "heading": "Azure Policy — declarative guardrails",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-policy"
+          ],
+          "focus": "azid-policy"
+        },
+        {
+          "heading": "Policy effects",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-pol-deny",
+            "azid-pol-audit",
+            "azid-pol-modify",
+            "azid-pol-dine"
+          ],
+          "focus": "azid-policy"
+        },
+        {
+          "heading": "Management groups, Blueprints & tags",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "highlight": [
+            "azid-tenant-root",
+            "azid-mg-platform",
+            "azid-mg-workloads"
+          ],
+          "focus": "azid-arm-col"
+        },
+        {
+          "heading": "Resource locks",
+          "scene": "azure-identity-governance",
+          "spine": false,
+          "highlight": [
+            "azid-lock-del",
+            "azid-lock-ro"
+          ],
+          "focus": "azid-lock"
+        }
+      ]
+    },
+    {
+      "id": "03-compute-core-vms-scale-sets-and-availability",
+      "title": "Compute Core — VMs, Scale Sets & Availability",
+      "notebook": "notebooks/03-compute-core-vms-scale-sets-and-availability.ipynb",
+      "defaultScene": "azure-network-traffic",
+      "sections": [
+        {
+          "heading": "VM families and sizing",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Images — what the VM boots from",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Pricing models",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Managed disks",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "NICs and accelerated networking",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Proximity Placement Groups",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Availability — Sets vs Zones vs Regions",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "VM Scale Sets — fleets, not pets",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Autoscale, instance protection, rolling upgrades",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Azure Dedicated Host",
+          "scene": "azure-network-traffic",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "04-app-service-functions-and-containers",
+      "title": "App Service, Functions & Containers",
+      "notebook": "notebooks/04-app-service-functions-and-containers.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "App Service plans",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Slots, domains, TLS, VNet integration",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Functions — event-driven code",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Container Instances — the quickest container",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Kubernetes Service",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Container Apps — Kubernetes without the cluster",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Container Registry",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Choosing the right surface",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "05-storage-blob-files-disks-and-tiers",
+      "title": "Storage — Blob, Files, Disks & Tiers",
+      "notebook": "notebooks/05-storage-blob-files-disks-and-tiers.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "The storage account",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Redundancy — where your bytes live",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Blob storage",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Immutability, versioning, soft delete",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "SAS tokens and access control",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Encryption",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Data Lake Storage Gen2",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Files",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Managed disks (from the storage angle)",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure NetApp Files",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "06-networking-vnets-peering-vpn-and-expressroute",
+      "title": "Networking — VNets, Peering, VPN & ExpressRoute",
+      "notebook": "notebooks/06-networking-vnets-peering-vpn-and-expressroute.ipynb",
+      "defaultScene": "azure-network-traffic",
+      "sections": [
+        {
+          "heading": "Virtual Networks and subnets",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "role": "hook",
+          "highlight": [
+            "aznet-vnet",
+            "aznet-agw-subnet",
+            "aznet-private-1",
+            "aznet-private-2"
+          ],
+          "focus": "aznet-vnet"
+        },
+        {
+          "heading": "NSGs and Application Security Groups",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-nsg-agw",
+            "aznet-nsg-1",
+            "aznet-asg-1",
+            "aznet-asg-2"
+          ],
+          "focus": "aznet-private-1"
+        },
+        {
+          "heading": "Routes — system, user-defined, and BGP",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-vnet"
+          ],
+          "focus": "aznet-vnet"
+        },
+        {
+          "heading": "Egress — Azure Firewall, NVA, NAT Gateway",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-front-door"
+          ],
+          "focus": "aznet-azure-cloud"
+        },
+        {
+          "heading": "VNet peering",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-vnet"
+          ],
+          "focus": "aznet-vnet"
+        },
+        {
+          "heading": "VPN Gateway",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-azure-cloud"
+          ],
+          "focus": "aznet-azure-cloud"
+        },
+        {
+          "heading": "ExpressRoute",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-azure-cloud"
+          ],
+          "focus": "aznet-azure-cloud"
+        },
+        {
+          "heading": "Virtual WAN",
+          "scene": "azure-network-traffic",
+          "spine": false,
+          "highlight": [
+            "aznet-azure-cloud"
+          ],
+          "focus": "aznet-azure-cloud"
+        },
+        {
+          "heading": "Service endpoints vs Private Link",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "highlight": [
+            "aznet-vnet"
+          ],
+          "focus": "aznet-vnet"
+        }
+      ]
+    },
+    {
+      "id": "07-traffic-load-balancer-app-gateway-front-door-dns",
+      "title": "Traffic — Load Balancer, App Gateway, Front Door & DNS",
+      "notebook": "notebooks/07-traffic-load-balancer-app-gateway-front-door-dns.ipynb",
+      "defaultScene": "azure-network-traffic",
+      "sections": [
+        {
+          "heading": "Azure Load Balancer",
+          "scene": "azure-network-traffic",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Application Gateway",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Azure Front Door",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Traffic Manager",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Azure CDN — and why it's mostly gone",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Choosing the right traffic service",
+          "scene": "azure-network-traffic",
+          "spine": true
+        },
+        {
+          "heading": "Azure DNS",
+          "scene": "azure-network-traffic",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "08-relational-databases-and-caching",
+      "title": "Relational Databases & Caching",
+      "notebook": "notebooks/08-relational-databases-and-caching.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "Azure SQL Database — the cloud-native PaaS",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "HA, geo-replication, and failover groups",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure SQL Managed Instance",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "SQL Server on a VM",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Database for PostgreSQL and MySQL — Flexible Server",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Cache for Redis",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Cache patterns",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Choosing the right database",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "09-nosql-and-analytics",
+      "title": "NoSQL & Analytics",
+      "notebook": "notebooks/09-nosql-and-analytics.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "Azure Cosmos DB — the planet-scale NoSQL",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Partition keys and RUs",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Consistency levels",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Global distribution and multi-region writes",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Table Storage — and when not to use it",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Synapse Analytics",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Data Factory",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Databricks",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "HDInsight, Stream Analytics, and the rest",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "10-integration-and-messaging",
+      "title": "Integration & Messaging",
+      "notebook": "notebooks/10-integration-and-messaging.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "Azure Service Bus — enterprise messaging",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Azure Event Grid — pub-sub for system events",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Event Hubs — big-data streaming",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Choosing between Service Bus, Event Grid, Event Hubs",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Logic Apps",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure API Management",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "11-security-services",
+      "title": "Security Services",
+      "notebook": "notebooks/11-security-services.ipynb",
+      "defaultScene": "azure-identity-governance",
+      "sections": [
+        {
+          "heading": "Azure Key Vault",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Managed Identities — secret-less auth",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Microsoft Defender for Cloud",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Microsoft Sentinel",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "DDoS Protection",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Web Application Firewalls — positioning",
+          "scene": "azure-identity-governance",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "12-observability-and-governance",
+      "title": "Observability & Governance",
+      "notebook": "notebooks/12-observability-and-governance.ipynb",
+      "defaultScene": "azure-identity-governance",
+      "sections": [
+        {
+          "heading": "Azure Monitor — the umbrella",
+          "scene": "azure-identity-governance",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Log Analytics workspaces & KQL",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Diagnostic Settings, Activity Log, Resource Logs",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Application Insights",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Alerts and action groups",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Workbooks and dashboards",
+          "scene": "azure-identity-governance",
+          "spine": true
+        },
+        {
+          "heading": "Azure Advisor and Service Health",
+          "scene": "azure-identity-governance",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "13-devops-ha-dr-and-migration",
+      "title": "DevOps, HA/DR & Migration",
+      "notebook": "notebooks/13-devops-ha-dr-and-migration.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "Azure DevOps vs GitHub Actions",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Service connections and OIDC federation",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Bicep and ARM templates",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Deployment strategies",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Backup",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Azure Site Recovery",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "HA and DR patterns",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Migration — Azure Migrate, DMS, Data Box",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    },
+    {
+      "id": "14-well-architected-cost-and-az-104-exam-prep",
+      "title": "Well-Architected, Cost & AZ-104 Exam Prep",
+      "notebook": "notebooks/14-well-architected-cost-and-az-104-exam-prep.ipynb",
+      "defaultScene": "azure-fundamentals",
+      "sections": [
+        {
+          "heading": "The Well-Architected Framework — five pillars",
+          "scene": "azure-fundamentals",
+          "spine": true,
+          "role": "hook"
+        },
+        {
+          "heading": "Reliability — the concrete checklist",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Security — the concrete checklist",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Cost Optimization — the concrete checklist",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Operational Excellence — the concrete checklist",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Performance Efficiency — the concrete checklist",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Cost Management & Billing",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "AZ-104 blueprint — where each notebook fits",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Reading an Azure scenario question",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Distractor patterns to recognise",
+          "scene": "azure-fundamentals",
+          "spine": true
+        },
+        {
+          "heading": "Study plan",
+          "scene": "azure-fundamentals",
+          "spine": true
+        }
+      ]
+    }
+  ]
+}

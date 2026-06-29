@@ -52,10 +52,18 @@ Three faithful ports of the NodeMap `azure*` scenes, one per topic:
   section on the spine, first = hook). Give any of them its own diagram later by
   authoring a scene in graphl-ux and replacing its `backdrop` entry in
   `scripts/build_manifest.py` with a real overlay map.
-- **Per-section `.tts` not yet authored** (deferred). Intro framing-overview
-  sections and recap/decision outros are deliberately **silent** (no `.tts`) when
-  authored. **Audio `.wav` generation** (`scripts/colab_generate_audio.ipynb`) and
-  per-section `audio` wiring in the manifest are the next steps.
+- **Per-section `.tts` authored** for all 14 notebooks — **119 scripts**
+  (`tts/NN-SS-slug.tts`), one per slide section, written from scratch from each
+  `## ` section per the TTS guidelines (plain spoken prose — no markdown, tables,
+  or code; acronyms spelled out). The 11 recap/decision outros dropped from the
+  slide list (10 × "Putting it together" + 1 × "Closing") are deliberately
+  **silent** (no `.tts`), leaving intentional gaps in the `NN-SS` numbering.
+- **Per-section `audio` wired** in `manifest.json` — every one of the 119 sections
+  references `audio/NN-SS-slug.wav`. The `.wav`s are **generated separately** on
+  Colab (`scripts/colab_generate_audio.ipynb`, ChatterboxTTS) and committed from
+  there; until a clip exists the app 404s on it (auto-advance halts) rather than
+  narrating. `scripts/build_manifest.py` re-derives the `audio` field from the
+  `.tts` by `NN-SS` prefix, so a heading edit can't break the wiring.
 
 ## Serving
 

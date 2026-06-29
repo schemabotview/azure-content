@@ -60,18 +60,25 @@ notebooks). Highlight/focus ids must be real node ids from the referenced scene.
 
 ## TTS / audio status
 
-**Per-section `.tts` are not yet authored** (deferred this pass). When authored, name
-them `tts/NN-SS-slug.tts` (the `SS` is the section's 1-based order in the notebook),
-written from scratch from each `## ` section per the TTS guidelines (plain spoken
-prose — no markdown, tables, or code; acronyms spelled out). **Intros and outros are
-silent** (no `.tts`): per notebook, the framing-overview opener and the recap/decision
-closer are skipped, leaving gaps in the section numbering — that's intentional.
+**Per-section `.tts` are authored** for all 14 notebooks — **119 scripts** named
+`tts/NN-SS-slug.tts` (the `SS` is the section's 1-based order in the notebook), one
+per slide section, written from scratch from each `## ` section per the TTS
+guidelines (plain spoken prose — no markdown, tables, or code; acronyms spelled out;
+code cells and tables described in prose, not pasted). **Outros are silent** (no
+`.tts`): the 11 recap/decision closers dropped from the slide list (10 × "Putting it
+together" + 1 × "Closing") are skipped, leaving intentional gaps in the `NN-SS`
+numbering. (The consolidated notebooks open straight on content, so there are no
+intro sections to skip.)
 
+**Per-section `audio` is wired** in `manifest.json` — every section references
+`audio/<stem>.wav`. `scripts/build_manifest.py`'s `audio_for` re-derives that path
+from the `.tts` by `NN-SS` prefix (never by slug), so a heading edit can't break it.
 The `scripts/_ttsgen.py` `author()` helper keys narration by `## ` heading; duplicate
-headings use `Heading@@N`. **Next steps:** author the `.tts`, generate
-`audio/<stem>.wav` with `scripts/colab_generate_audio.ipynb`, then add a per-section
-`audio` field to the manifest (`scripts/build_manifest.py` already wires `audio/` by
-the `NN-SS` prefix when the `.tts` exists).
+headings use `Heading@@N`. **Next step:** generate `audio/<stem>.wav` with
+`scripts/colab_generate_audio.ipynb` (ChatterboxTTS on Colab) and commit them from
+there — **a section whose `.wav` does not exist yet 404s in the app** (its
+auto-advance halts) rather than narrating, so the clips need generating before the
+wired manifest plays end-to-end.
 
 ## Source
 

@@ -1,0 +1,9 @@
+The Well-Architected Framework — five pillars.
+
+Microsoft's Well-Architected Framework is the structured way the field answers the question, is this architecture good? There are five pillars, each with its own checklist, a scoring tool in the Azure portal, and a set of design principles.
+
+Reliability asks: does the workload meet its uptime and recovery targets? Security asks: does it protect data and identities against credible threats? Cost optimization asks: does it deliver value at the right cost? Operational excellence asks: can you ship changes and respond to incidents safely? And performance efficiency asks: does it scale to demand without overspending?
+
+The pillars are not independent. Tightening security often costs more — Private Link, Defender plans, a dedicated hardware security module. Improving reliability usually trades against cost — more zones, more regions. The review process exists precisely to make those trade-offs explicit per workload, so that nobody silently optimises for one pillar at the expense of another.
+
+In the sections that follow, we walk each pillar with the concrete, service-level checklist that emerges from everything in the previous notebooks.

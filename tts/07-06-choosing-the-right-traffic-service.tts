@@ -1,0 +1,13 @@
+Choosing the right traffic service.
+
+The four products overlap enough to confuse you, and they compose enough to coexist. Here is the decision tree.
+
+First ask: is the traffic H-T-T-P or H-T-T-P-S? If not, your answer is Traffic Manager, working at the D-N-S layer, or Azure Load Balancer within a virtual network.
+
+If it is H-T-T-P, then ask: is it global and internet-facing? If yes, use Azure Front Door, for its edge presence, web application firewall, and caching.
+
+If it is regional or internal instead, ask: do you need a web application firewall, path-based routing, or T-L-S termination? If yes, use Application Gateway, the regional layer-seven option. If no, a plain Azure Load Balancer at layer four, or the App Service built-in load balancing, will do.
+
+The most common production stack for an internet-facing app uses all three layers: Front Door at the edge, Application Gateway, or App Service, regionally, and an internal load balancer between tiers. Front Door handles the firewall, caching, and global routing; Application Gateway handles regional path routing and a second line of firewall; and the internal load balancer balances private traffic between tiers. The three layers do not fight — each solves a different problem at a different scope.
+
+One note: running Front Door and Application Gateway with the web application firewall enabled on both is a common pattern. Front Door catches the broad volumetric and O-WASP attacks at the edge, while the Application Gateway firewall runs region-level rules that can include backend-specific logic.

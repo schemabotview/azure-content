@@ -1,0 +1,7 @@
+Azure NetApp Files.
+
+Azure NetApp Files is a separate, premium file service for the very highest-end workloads: S-A-P Hana shared storage, large electronic-design-automation simulations, graphics-processing-unit training datasets, and latency-sensitive databases that need N-F-S version four point one or S-M-B at sub-millisecond latency, with hundreds of thousands of operations per second per volume.
+
+You provision it in capacity pools, each with a size and a service level of Standard, Premium, or Ultra, and then you carve volumes out of the pool. Snapshots are instantaneous and space-efficient, and cross-region replication is built in.
+
+NetApp Files is meaningfully more expensive than Premium Azure Files, so you should only reach for it when the workload genuinely needs it. The trigger is usually a vendor benchmark — from S-A-P, an electronic-design-automation tool, or an A-I training pipeline — that effectively says, NetApp ONTAP at these latencies, or we will not certify the deployment.

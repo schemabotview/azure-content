@@ -1,0 +1,15 @@
+Choosing the right database.
+
+Here is a short decision tree for relational databases and caching.
+
+If it is a new app on a S-Q-L Server stack, use Azure S-Q-L Database — virtual-core model, Business Critical or Hyperscale tier.
+
+If it is an existing S-Q-L Server estate to migrate, then split: if the app uses instance-level features, use Azure S-Q-L Managed Instance; if it fits a single database with no instance-specific features, use Azure S-Q-L Database.
+
+If you need full system-administrator access, or an unsupported feature, use S-Q-L Server on an Azure virtual machine.
+
+If it is an open-source app, then for PostgreSQL use Azure Database for PostgreSQL Flexible Server, and for My-S-Q-L use Azure Database for My-S-Q-L Flexible Server.
+
+And if you need a cache: for a single region with classic patterns, use Azure Cache for Redis Premium; for multi-region writes or the Redis modules, use Azure Cache for Redis Enterprise.
+
+The meta-pattern is this: a typical workload pairs Azure S-Q-L Database, or PostgreSQL Flexible Server, with Azure Cache for Redis Premium, fronted by an application that reads through the cache for hot data and falls back to the database for cold. With auto-failover groups on the database and zone-redundant Redis, the data tier survives both an availability-zone failure and a regional failure with minutes of effort, not weeks.

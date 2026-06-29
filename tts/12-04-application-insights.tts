@@ -1,0 +1,13 @@
+Application Insights.
+
+Application Insights is Azure's application-performance monitoring. It captures requests, dependencies — database calls and H-T-T-P calls — exceptions, traces, custom events, and metrics from your application, with auto-instrumentation for dot-net, Java, Node, and Python, and for the App Service, Functions, and Container Apps runtimes.
+
+There are three primitives in the schema. Requests and dependencies record every incoming and outgoing call, with its duration, success or failure, and an operation I-D — these are what build distributed traces. Exceptions and traces capture the exceptions your code catches, the ones surfaced by the runtime, and arbitrary log messages. And custom events and custom metrics carry application-defined business telemetry.
+
+Distributed tracing stitches operations together by correlation I-Ds — an operation I-D and a parent I-D. When request A in service X calls service Y, Application Insights propagates those I-Ds through W-three-C trace-context headers, and the resulting trace shows the full call tree across services in the transaction-search view.
+
+Sampling is on by default — Application Insights drops some percentage of low-value traces to keep ingestion costs sane. Adaptive sampling auto-tunes the rate; fixed-rate sampling lets you pin it. For high-traffic services sampling is necessary, because without it you ingest petabytes of trivial successes — and failures, slow requests, and exceptions are sampled less aggressively.
+
+Availability tests are synthetic probes that hit your endpoint from multiple Azure regions and alert on failure; the standard tests are the modern replacement for the legacy U-R-L ping tests, supporting custom headers, authentication, and content validation. And Live Metrics is the real-time stream — open it during a deploy or an incident and you see traffic, failures, and dependencies in true real time, with no ingestion lag.
+
+For comparison: Application Insights is like CloudWatch R-U-M, X-Ray, and CloudWatch Synthetics combined — and its auto-instrumentation story is more polished than the X-Ray equivalent.

@@ -1,0 +1,11 @@
+Azure DevOps versus GitHub Actions.
+
+Microsoft owns two continuous-integration and delivery platforms; both are first-class on Azure, and both are here to stay.
+
+Azure DevOps Services bundles five products under one tenant. Repos is git hosting. Pipelines is yamel-defined continuous integration and delivery, with hosted Linux, Windows, and Mac agents, and the ability to self-host. Boards handles work items, sprints, and Kanban. Artifacts hosts package feeds — NuGet, N-P-M, Maven, PyPI, and generic. And Test Plans handles manual test management.
+
+GitHub Actions on Azure is the modern direction for most teams. The code lives in GitHub, Actions runs the pipeline, and it deploys to Azure through the Azure login action with OpenID Connect federation. The connector ecosystem is broader, the community is the world's, and Microsoft tends to ship its Azure-specific actions to Actions first.
+
+When to pick which? An enterprise already in Azure DevOps, with Boards integrated to Pipelines and on-premises T-F-V-C migrations, should keep using Azure DevOps Pipelines. A new team, an open-source-style flow, or a multi-cloud or cross-organisation setup should use GitHub and Actions. And a mixed estate often runs both — Pipelines on the legacy projects, Actions on the new ones.
+
+Both speak yamel pipelines, support reusable templates, and integrate with Azure for deployments. Mechanically, you can swap between them with modest effort.

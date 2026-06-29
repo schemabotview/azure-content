@@ -1,0 +1,11 @@
+Cloud service models.
+
+There are three classic cloud service models — infrastructure as a service, platform as a service, and software as a service. The single idea that connects them is a trade: as you move from one to the next, you give up control in exchange for convenience.
+
+Start with infrastructure as a service. Here you rent virtual hardware and run everything above it yourself. In Azure that means virtual machines, virtual networks, and managed disks. You pick the operating system, you patch it, you install your runtime, and you manage the firewall. What you are really buying is flexibility — anything you could run on a physical server, you can run here. On Amazon's cloud the equivalents are E-C-2, V-P-C, and E-B-S.
+
+Next is platform as a service. Now you hand over the operating system and the runtime, and you bring only your code and its configuration. Azure App Service runs your web application, Azure Functions runs small event handlers, and Azure SQL Database runs the database engine for you. Microsoft patches the host, scales the underlying compute, and handles failover. You give up the ability to log into the box directly, but in return you get back hours every week. The Amazon equivalents are Elastic Beanstalk, Lambda, and R-D-S.
+
+Last is software as a service. This is pure consumption — Microsoft 365, Dynamics 365, and GitHub itself. You never see the infrastructure; you simply sign in. Amazon has no strong software-as-a-service portfolio, but Microsoft does, and that historical strength shapes how Azure markets itself.
+
+Here is the practical rule when you design a system. Start with the most managed option that fits, and reach for infrastructure as a service only when platform as a service cannot give you the control you genuinely need. Every step down the stack is a step toward more knobs to turn — and more two-a-m pages when something breaks.

@@ -1,0 +1,9 @@
+Azure Monitor — the umbrella.
+
+Azure Monitor is not one service — it is the brand for a collection of pipes that collect, store, and act on telemetry. There are three data types.
+
+Metrics are time-series of numeric values, low-latency at sub-minute resolution, retained for ninety-three days — things like C-P-U percentage, request count, and queue depth. Every Azure resource emits a built-in set, and you can also publish custom metrics from your code. Logs are structured records — rows with columns — of events: resource logs from Azure services, application telemetry, the Activity Log, and custom logs, all stored in Log Analytics workspaces. And traces are distributed traces, OpenTelemetry-compatible, captured by Application Insights and stored in Log Analytics as a special schema.
+
+The umbrella then exposes several surfaces. Metrics Explorer for charting and ad-hoc analysis over metrics. Log Analytics for K-Q-L queries over logs and traces. Alerts — threshold-based or query-based rules that fire to action groups. Workbooks — interactive, parameterised reports combining metrics, logs, and visualisations, which are the right primitive for reliability-engineering runbooks and executive dashboards. And Application Insights, the application-performance monitoring built on the same plumbing.
+
+For comparison: Azure Monitor is like CloudWatch — metrics, logs, alarms, and dashboards — plus X-Ray for tracing. Azure consolidates the experience, where Amazon has separate consoles.

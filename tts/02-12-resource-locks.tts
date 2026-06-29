@@ -1,0 +1,9 @@
+Resource locks.
+
+Locks are the seatbelt against accidental deletion. There are two kinds, and both can be applied at the subscription, resource-group, or individual-resource scope.
+
+A can-not-delete lock allows you to read and modify a resource, but blocks deletion. A read-only lock blocks even modification. Be careful with read-only, though — many operations that feel like reads are actually write calls under the hood, so read-only locks tend to cause more support tickets than can-not-delete locks do.
+
+Locks are checked by Azure Resource Manager before the resource provider ever sees the request, so they apply uniformly across the portal, the command line, the software development kits, and template deployments. And critically, locks inherit downward: a can-not-delete lock on a resource group protects every resource inside it.
+
+Locks deliberately sit outside the access-control role hierarchy. Even an Owner cannot delete a locked resource without first removing the lock — and that is the entire point. The only roles with intrinsic lock-management rights are Owner and User Access Administrator; the underlying lock permissions are tightly held. Use locks on production resource groups, on storage accounts holding customer data, on peered virtual-network gateways, and on anything else where an oops would be unrecoverable.

@@ -1,0 +1,13 @@
+Web application firewalls — positioning.
+
+Azure offers a web application firewall on two products, and the choice is really about where the firewall runs.
+
+The firewall on Application Gateway runs in your region and integrates with the gateway's listeners — use it when traffic is regional, or when you want rules that can reference internal backend behaviour. The firewall on Azure Front Door Premium runs at the edge, across more than a hundred points of presence, stopping attacks before they ever reach your region — that is the default for internet-facing global apps.
+
+Both share the same rule-set technology: the Microsoft Default Rule Set as the production default, plus Bot Manager rules for known bots, plus the O-WASP Core Rule Set when you need standards alignment. Custom rules let you add your own logic — I-P allow-lists, geographic blocks, rate limits.
+
+Each policy runs in one of two modes: Detection, which only logs, and Prevention, which blocks matching requests. Deploy in Detection first, watch the false-positive rate, then flip to Prevention.
+
+Stacking the Front Door firewall and the Application Gateway firewall is common: Front Door blocks the broad volumetric and O-WASP-class attacks at the edge, while the gateway firewall adds region-level rules that may reference backend behaviour. Each catches what the other cannot.
+
+For comparison: the firewall on Application Gateway or Front Door is like Amazon's web application firewall on the Application Load Balancer or CloudFront — the model is essentially the same.

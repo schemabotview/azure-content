@@ -1,0 +1,15 @@
+Azure Resource Manager, the control plane.
+
+Every single action you take in Azure funnels through one A-P-I. Whether you click in the portal, run the Azure command line, call a Python software development kit, or apply a Bicep template, the request ends up at Azure Resource Manager — usually shortened to ARM.
+
+ARM is the single entry point. It authenticates the request, it checks role-based access control to see whether you are allowed, it validates the request against Azure Policy, and only then does it tell the relevant resource provider — Compute, Storage, Network, and so on — to actually do the work.
+
+Several useful consequences fall out of having just one control plane.
+
+First, anything you can do in the portal you can also do through the A-P-I. There are no portal-only features. And because the Activity Log records every ARM call regardless of where it came from — portal, command line, software development kit, or template — you get a complete audit trail for free.
+
+Second, templates are first-class citizens. Because the A-P-I speaks declarative jason, you can describe an entire environment as a single file, either an ARM template or the friendlier Bicep, and apply it over and over with the same result every time. That property is called idempotency.
+
+Third, role-based access control and Azure Policy intercept every call before the resource provider ever sees it. That is what makes governance genuinely enforceable rather than merely advisory.
+
+To put it in Amazon terms, ARM rolls CloudFormation, the I-A-M permission evaluator, and the whole A-P-I surface into one. That cleaner abstraction is one of Azure's quiet strengths.

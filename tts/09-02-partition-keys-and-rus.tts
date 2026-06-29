@@ -1,0 +1,11 @@
+Partition keys and request units.
+
+Two design decisions determine whether Cosmos D-B is brilliant or unusable: the partition key, and the throughput model.
+
+Cosmos shards every container by a partition key you choose at create time, and a good partition key has three properties. High cardinality — many distinct values, so the keyspace can split across many physical partitions. Even access — no single value is hot; a tenant I-D is fine if tenants are roughly balanced, but bad if ninety percent of traffic is one tenant. And it co-locates queries — the values you commonly read or transact together share a key, because cross-partition queries fan out and cost more request units.
+
+The classic disaster is picking a low-cardinality field — a status flag, a region code — as the partition key. Every write to that value lands on the same physical partition, which has a hard throughput ceiling, so you hit a wall no matter how many request units you provision.
+
+The request-unit model prices every operation. A point read of a one-kilobyte document costs about one request unit. A query scanning a hundred documents costs about ten. An indexed insert costs roughly five to ten. You provision throughput at the container or database level in one of three ways. Standard, manually-provisioned throughput is a flat rate of request-units-per-second. Autoscale lets you set a maximum and scales between ten percent and a hundred percent of it automatically — slightly more expensive per unit but it covers spiky workloads. And serverless charges per request with no provisioned floor, capped at modest throughput, good for dev-and-test and sporadic workloads.
+
+Once the workload is live, watch the diagnostic logs for rate-limited, four-twenty-nine responses, and watch the request charge reported on every query — those are how you tune your request-unit spend down.

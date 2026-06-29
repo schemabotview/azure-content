@@ -1,0 +1,11 @@
+Azure Database for PostgreSQL and My-S-Q-L — Flexible Server.
+
+For open-source databases, Azure's current direction is the Flexible Server model, for both PostgreSQL and My-S-Q-L. The older Single Server offerings are deprecated.
+
+Flexible Server gives you several things. Compute tiers in the standard Azure shape — Burstable, General Purpose, and Memory Optimised. Zone-redundant high availability, with a synchronous standby in a different availability zone and automatic failover, which is optional and costs a second instance. Read replicas in the same or other regions, asynchronous, up to five, for read scaling and disaster recovery. Virtual-network integration, so the server gets a private address in a delegated subnet with no public endpoint required. And maintenance-window controls, so you pick when patches roll rather than Microsoft.
+
+On the PostgreSQL side specifically, you get extensions like the statement-statistics extension, p-g-vector, and post-G-I-S, plus logical replication and in-place major-version upgrades. On the My-S-Q-L side you get versions five point seven and eight point zero, data-in replication for migration, and global-transaction-identifier-based replication.
+
+There is also Cosmos D-B for PostgreSQL, formerly Hyperscale Citus, which is the distributed-PostgreSQL offering for sharded workloads — it is covered in the NoSQL notebook because of its multi-node architecture.
+
+For comparison: Flexible Server is like R-D-S for PostgreSQL or My-S-Q-L in multi-zone mode, and Cosmos D-B for PostgreSQL is like Aurora PostgreSQL when sharded with Citus.

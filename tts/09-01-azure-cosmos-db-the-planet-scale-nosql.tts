@@ -1,0 +1,9 @@
+Azure Cosmos D-B — the planet-scale no-S-Q-L.
+
+Cosmos D-B is Microsoft's globally-distributed, multi-model no-S-Q-L database. The same underlying engine speaks five wire-compatible A-P-Is, and you pick one at create time.
+
+The no-S-Q-L Core A-P-I is Cosmos's native jason document interface — most features land here first, so pick it for greenfield. The Mongo-D-B A-P-I is wire-compatible with Mongo drivers; it does not have every Mongo feature, but enough for most apps, so use it to lift-and-shift Mongo workloads. The Cassandra A-P-I offers C-Q-L wire compatibility, with the same migration story for Cassandra. The Gremlin A-P-I does graph traversals over a property graph — for social graphs, knowledge graphs, and fraud rings. And the Table A-P-I is wire-compatible with Azure Table Storage, but with Cosmos's service-level agreements and global distribution.
+
+Cosmos guarantees per-region single-digit-millisecond reads and writes at the ninety-ninth percentile, ninety-nine point nine-nine-nine percent availability with multi-region writes, and explicit consistency-level controls. Microsoft prices it through the request-unit abstraction: every operation costs some number of request units, and you provision request-units-per-second capacity, or use autoscale or serverless.
+
+For comparison: the no-S-Q-L Core A-P-I is like DynamoDB, but with consistency-level knobs DynamoDB does not expose; the Mongo A-P-I is like DocumentDB; and the Cassandra A-P-I is like Keyspaces.

@@ -1,0 +1,11 @@
+Migration — Azure Migrate, the Database Migration Service, and Data Box.
+
+Moving an existing estate to Azure has its own product family.
+
+Azure Migrate is the umbrella hub. Its discovery and assessment uses appliances installed in the source environment — VMware, Hyper-V, physical servers, Amazon, or G-C-P — to inventory the workloads, measure utilisation, and produce sizing and cost estimates for the Azure equivalents. Its server migration replicates and cuts over to Azure virtual machines, powered by Site Recovery underneath. Its database assessment uses the Data Migration Assistant to evaluate compatibility for S-Q-L Server moves. And its web-app migration uses the App Service Migration Assistant to move I-I-S and Java web apps.
+
+The Azure Database Migration Service handles the actual database cutover — S-Q-L Server to Azure S-Q-L Database or Managed Instance, My-S-Q-L to Azure Database for My-S-Q-L, PostgreSQL to Flexible Server, and Mongo to Cosmos D-B. It has two modes: offline, a single cutover where the downtime equals the data-copy time; and online, an initial copy plus continuous change-data-capture replication, where the cutover is a near-zero-downtime switch.
+
+The Azure Data Box family handles bulk data transfer when bandwidth would make a network upload impractical. The Data Box is an eighty-terabyte physical appliance shipped to you — you load data and ship it back, and Microsoft ingests it into your storage account. Data Box Disk is eight eight-terabyte solid-state packs for smaller jobs. Data Box Heavy is eight hundred terabytes on wheels. And Data Box Gateway is a virtual appliance that exposes S-M-B or N-F-S locally and uploads asynchronously over your existing link. The rule of thumb: if shipping a Data Box is faster than your internet link can sustain over the migration window, ship the box.
+
+For comparison: Azure Migrate is like Amazon's Application Migration Service plus Migration Hub; the Database Migration Service is like Amazon's; and Data Box is like Snowball and Snowmobile.

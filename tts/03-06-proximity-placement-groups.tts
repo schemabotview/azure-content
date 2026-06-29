@@ -1,0 +1,7 @@
+Proximity placement groups.
+
+Within a single region, your virtual machines can land in different datacenters, separated by enough fibre to add a few milliseconds of latency between them. For chatty multi-tier workloads — a web tier talking to a cache talking to a database — that overhead adds up.
+
+A proximity placement group is a hint to the Azure placement engine that says, keep these machines physically close to each other. The first machine in the group pins a datacenter, and later machines are placed in that same datacenter whenever capacity allows.
+
+The trade-off is real. Tighter co-location means more allocation failures when the chosen datacenter happens to be full, and it conflicts with spreading machines across availability zones. Proximity placement groups solve a genuine latency problem, but they are not a default — use them only when you have actually measured the latency tax and decided it matters.

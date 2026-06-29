@@ -1,0 +1,9 @@
+Workbooks and dashboards.
+
+There are two ways to visualise Azure Monitor data, and they serve different purposes.
+
+Azure dashboards are pinned tiles — a metric chart, a log query, a markdown note — either per-user or shared. They are best for a small, always-on summary view.
+
+Workbooks are interactive, parameterised reports — a runbook in document form, with K-Q-L queries, charts, tabbed sections, and drill-down links. Microsoft ships hundreds of templates for specific scenarios, like Kubernetes cluster health, storage-account performance, or cost analysis. Workbooks are the right primitive for reliability-engineering runbooks, executive rollups, and incident-investigation guides.
+
+Workbooks beat dashboards for almost every non-trivial use case, because they support parameters, conditional sections, and complex layouts that dashboards simply do not.

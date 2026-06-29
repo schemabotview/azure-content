@@ -1,0 +1,9 @@
+Deployment strategies.
+
+There are four ways to roll out a new version, in order of risk.
+
+In-place overwrites the running instance with the new version — fastest and riskiest, acceptable for stateless backend updates and small deployments. Rolling updates a percentage of instances at a time, waits for health to confirm, then continues — that is the scale-set rolling-upgrade pattern. Blue-green provisions a new environment alongside production, tests it, and swaps routing — App Service deployment slots are exactly this in one click, with a near-instant, reversible swap. And canary routes a small percentage of real traffic to the new version, watches the metrics, and gradually increases — Container Apps revisions with a weighted traffic split, and Front Door's rules-engine percentage routing, both support this natively.
+
+Pick the strategy that the service supports cheaply. App Service gives you slots, for blue-green. Container Apps gives you revisions, for canary. Scale sets give you rolling upgrades. And on Kubernetes you use a deployment controller like Argo Rollouts or Flagger, or traffic shifting through Linkerd or Istio.
+
+Always pair a strategy with rollback automation — health probes that fail the deployment, and a one-click revert like a slot swap back or a revision-weight reset. A strategy that needs a human to roll it back at three a-m is a strategy that will not get rolled back at three a-m.

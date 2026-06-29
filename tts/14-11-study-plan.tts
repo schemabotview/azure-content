@@ -1,0 +1,13 @@
+Study plan.
+
+Here is a practical four-week run at the A-Z one-oh-four, once you have read this series.
+
+Week one is foundations and identity. Re-read notebooks one, two, and six. Build a lab tenant: a management-group tree, two subscriptions, an Entra I-D test user, a Conditional Access policy, role assignments at a resource group, and an Azure Policy denying public addresses. Then spin up a small virtual network with security groups and a peering.
+
+Week two is compute and storage. Notebooks three, four, and five. Deploy a scale set across zones with autoscale. Deploy an App Service with a slot swap. And build a storage account with the hierarchical namespace, lifecycle rules, soft delete, and a private endpoint.
+
+Week three is networking, traffic, and monitoring. Notebooks six, seven, and twelve. Add an Application Gateway in front of the App Service. Stand up a Log Analytics workspace, diagnostic settings, a metric alert, and an action group. And practise K-Q-L queries against the App Service request logs.
+
+Week four is drills and gaps. Notebook thirteen for Backup and Site Recovery. Run the Microsoft Learn practice assessment. And go back to re-read any notebook where you missed more than twenty percent of the questions.
+
+On exam day: read the verb first, eliminate the Basic sizes and the legacy patterns, prefer managed identities, prefer Private Link, and trust the picking rule for the three messengers. The platform underneath is the same one you have just learned — the exam is only asking you to name the right primitive on demand.

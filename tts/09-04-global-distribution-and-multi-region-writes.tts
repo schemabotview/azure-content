@@ -1,0 +1,7 @@
+Global distribution and multi-region writes.
+
+A Cosmos account is provisioned in a home region, and you can add read regions with a single click — Cosmos replicates the data and serves local reads. Failover is automatic, and you keep the same connection string throughout.
+
+Flip on multi-region writes and every region becomes write-capable. Consider the trade-off. With a single write region, one region is authoritative and the others are read replicas — that is conflict-free, slightly cheaper, and strong or bounded-staleness consistency is available. With multiple write regions, every region accepts writes and Cosmos resolves the conflicts; the default policy is last-writer-wins on a configurable field, with the alternative being a stored procedure you write yourself. Multi-write is what you need for sub-millisecond write latency in every region.
+
+The change feed is the change-data-capture log present on every container. Subscribers — a Function trigger, the Synapse Link, or a custom worker — consume the feed in order and react to it. It is the canonical way to fan data out of Cosmos to other systems: pump it into Data Lake Storage for analytics, trigger Search index updates, or propagate it to a Service Bus topic. Most production Cosmos deployments use the change feed somewhere.

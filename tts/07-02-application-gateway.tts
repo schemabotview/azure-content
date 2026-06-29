@@ -1,0 +1,9 @@
+Application Gateway.
+
+Application Gateway is the regional, layer-seven load balancer. It terminates T-L-S, inspects H-T-T-P, and routes based on the U-R-L path, the host header, or the query string. It also hosts the Web Application Firewall, version two, which protects backends from the O-WASP top-ten attacks.
+
+Today only the version-two size is current; version one is retired in April twenty twenty-six. The features that matter are these. Listeners define what to listen on — a port, a protocol, and an optional host header — one per public-facing site or path tree. Rules bind a listener to a backend pool, with optional path-based routing, U-R-L rewrites, or redirects. Backend pools can be network cards, addresses, fully-qualified domain names — so you can point at an App Service or a scale set — or cards reached through a private link. Health probes are H-T-T-P or H-T-T-P-S and customisable per pool. For T-L-S, the gateway terminates the public certificate and can re-encrypt to the backends with a separate, P-F-X-based certificate, giving end-to-end encryption. Web-application-firewall policies bring managed rule sets — the Microsoft Default Rule Set and the O-WASP core rule set — plus bot-manager rules and custom rules, and you attach a policy to a listener or to specific paths. Autoscale lets you set a minimum and maximum instance count, and version two scales automatically with traffic. And zone redundancy spreads instances across availability zones, which is the default for production.
+
+The Application Gateway Ingress Controller makes the gateway act as a Kubernetes ingress for an Azure Kubernetes Service cluster, declared with ingress and ingress-backend custom resource definitions.
+
+For comparison: Application Gateway is roughly Amazon's Application Load Balancer and its web application firewall combined — one product on the Azure side, two services on Amazon's.

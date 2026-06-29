@@ -1,0 +1,15 @@
+Cache patterns.
+
+Redis is fast and easy — and the easiest way to introduce bugs into a working system. So pick a pattern deliberately.
+
+Cache-aside, also called lazy loading, is where the application reads the cache; on a miss it reads the database, writes the value back to the cache with a time-to-live, and returns it. It is simple and popular, but it is the source of the thundering-herd bug: when a hot key expires, many concurrent requests miss at the same moment and all hit the database. Mitigate that with probabilistic early refresh — refreshing a key with a small probability as it nears expiry — or with per-key locking.
+
+Write-through sends every write to both the cache and the database synchronously. The cache stays always consistent, but writes pay double the latency — good for write-light, read-heavy data.
+
+Write-behind, or write-back, sends writes to the cache first, and an asynchronous worker later drains them to the database. That gives the lowest write latency, but you can lose writes if the cache crashes before draining — risky for a system of record.
+
+Read-through is a variant of cache-aside where the cache itself fetches from the database on a miss, hiding the miss path from callers.
+
+Two non-cache uses are worth knowing, because they appear in nearly every Azure architecture diagram. A session store: App Service scale-out easily loses sticky session affinity, so storing sessions in Redis lets any instance serve any request. And a rate limiter, or token bucket: an atomic increment combined with a time-to-live is the smallest possible distributed rate-limiting primitive.
+
+And always set a time-to-live on cache entries unless you have an explicit reason not to. A cache without a time-to-live fills up, evicts unpredictably, and becomes a debugging nightmare.

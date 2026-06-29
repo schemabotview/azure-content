@@ -1,0 +1,15 @@
+Security — the concrete checklist.
+
+For identity, use Entra I-D with Conditional Access on all admin paths, Privileged Identity Management for activating privileged roles, and no permanent Owners on production.
+
+For workload identity, use managed identities everywhere code calls Azure, OpenID Connect federation from pipelines, and no client secrets in continuous integration.
+
+For secrets, use Key Vault in role-based-access-control mode with soft delete and purge protection, auto-rotation policies on keys, and pull the secrets that must exist at runtime rather than baking them into images.
+
+For the network, put Private Link endpoints on every platform service that supports them, set storage and Key Vault firewalls to deny public access, and place Azure Firewall on egress and the Front Door web application firewall on ingress.
+
+Enable the Defender plans — for Servers, Containers, S-Q-L, Storage, and Key Vault — anywhere data sits or workloads run.
+
+Use Sentinel for multi-subscription, multi-cloud, or security-operations-driven environments, with analytics rules tuned and playbooks automated for high-severity incidents.
+
+And for compliance, map the regulatory standards in Defender for Cloud's compliance dashboard, and enforce the controls with policy initiatives — the Microsoft Cloud Security Benchmark at a minimum.

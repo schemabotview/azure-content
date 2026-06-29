@@ -1,0 +1,9 @@
+Azure Cache for Redis.
+
+Azure Cache for Redis is managed Redis. Microsoft runs the nodes, patches them, and fails them over; you simply point your application at a hostname and a key.
+
+There are four tiers with very different operational profiles. Basic is a single node with no service-level agreement — dev-and-test only. Standard is a primary plus a replica with a two-node service-level agreement — production-ready for small caches. Premium adds clustering, where you shard across nodes, plus virtual-network injection, Redis persistence using both R-D-B and A-O-F, and zone redundancy — the classic production tier. And Enterprise, including Enterprise Flash, is built on Redis Incorporated's own software; it supports the Redis modules — Search, JSON, and Bloom — along with active-active geo-replication and a ninety-nine point nine-nine-nine percent service-level agreement, for the highest-scale or multi-region workloads.
+
+Two features bend the design. Clustering, on Premium and Enterprise, shards the keyspace across nodes, so clients use the cluster-aware driver and throughput scales with node count — but you give up multi-key transactions across shards. And geo-replication: Premium offers asynchronous, manual-failover replication, while Enterprise offers active-active, multi-primary replication — and active-active is what lets you take concurrent writes from multiple regions.
+
+For comparison: Standard and Premium are like ElastiCache for Redis with cluster mode disabled or enabled; and Enterprise active-active is like MemoryDB or ElastiCache Global Datastore — close, though not identical.

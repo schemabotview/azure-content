@@ -1,0 +1,11 @@
+Slots, domains, T-L-S, and virtual-network integration.
+
+There are four App Service features you will use on essentially every production app.
+
+Deployment slots are independent App Service instances that share the plan. You deploy a new version to a staging slot, run smoke tests against its staging hostname, and then swap it with production. The swap is near-instantaneous — Azure simply flips internal D-N-S — and it lets you roll back by swapping again. Slot-specific settings, like connection strings and app settings marked as slot settings, stay pinned to their slot, so a swap does not accidentally point staging credentials at production.
+
+Custom domains and T-L-S come next. Apps get a default hostname under azurewebsites dot net, and you add your own through a D-N-S C-name or text-record validation. App Service then issues and renews free managed T-L-S certificates for verified domains — no Key Vault, no scheduled job. Bring-your-own certificates are supported when you need an extended-validation certificate or a wildcard from a specific certificate authority.
+
+Virtual-network integration lets the app reach private resources — an Azure SQL database behind a private endpoint, a Redis cache, an internal A-P-I behind Private Link — without going through the public internet. There are two flavours: regional integration, the default, where the app reaches into a delegated subnet, and the older gateway-required mode used by App Service Environments. Combined with private endpoints on the app itself, you can take the app fully off the public internet, both inbound and outbound, for sensitive workloads.
+
+Finally, Hybrid Connections let the app dial back to an on-premises service over a relay — useful during migrations where the database is still on-site.

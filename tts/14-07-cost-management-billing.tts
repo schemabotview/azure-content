@@ -1,0 +1,11 @@
+Cost Management and billing.
+
+Microsoft Cost Management is the toolset for understanding, forecasting, and controlling Azure spend. It has three core surfaces. Cost Analysis gives interactive charts of spend grouped by subscription, resource group, service, region, or tag — the default workspace for monthly cost reviews. Budgets are alert thresholds — at fifty, eighty, and a hundred percent of a monthly target — that fire to action groups or Logic Apps; note that a budget cannot stop spend by itself, it only notifies. And exports schedule a C-S-V or parquet export of cost details to a storage account, for business-intelligence or data-warehouse ingestion — the right pattern for chargeback at scale.
+
+Cost Management understands the same hierarchy you saw at the start: billing account, then billing profile or Enterprise Agreement enrollment, then subscription, then resource group, then the tag dimension. Permissions cascade down it, and tags pivot the views.
+
+Two calculators help before you deploy. The Pricing Calculator estimates cost up front — punch in the sizes and get a monthly figure. And the total-cost-of-ownership calculator compares running on-premises versus on Azure, for a migration business case.
+
+Reservations, savings plans, and Hybrid Benefit are where the commitments from earlier show up financially. The Cost Analysis view has built-in purchase recommendations: Microsoft looks at your last thirty, sixty, or ninety days of utilisation and suggests the reservations or savings plans that would have saved the most. Treat them as a starting point, not gospel.
+
+For comparison: Cost Management is like Amazon's Cost Explorer, Budgets, and Cost and Usage Reports; the Pricing Calculator is like Amazon's; and the total-cost-of-ownership calculator is like Migration Evaluator.

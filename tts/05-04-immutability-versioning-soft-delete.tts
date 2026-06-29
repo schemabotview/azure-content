@@ -1,0 +1,11 @@
+Immutability, versioning, and soft delete.
+
+There are three protections for data you cannot afford to lose.
+
+Soft delete keeps deleted blobs and containers around for a configurable retention window of one to three hundred and sixty-five days, and recovery is a single A-P-I call. Enable it on every production account.
+
+Versioning automatically keeps every previous version of a blob whenever you overwrite it. You list versions by their version I-D, and you restore one by promoting it back to current. It pairs naturally with soft delete.
+
+Immutability policies make blobs write-once-read-many. There are two modes: time-based, where the blob is locked until a future date, and legal hold, where it stays locked until the hold is cleared. These are required by many compliance regimes — for instance the U-S Securities and Exchange Commission rule seventeen-A-four, or FINRA. And once an immutability policy is locked, even an Owner cannot delete or modify the data.
+
+Combine all three for ransomware resilience: soft delete with a thirty-day retention, versioning on every container, and a one-year time-based immutability policy on your backup containers. An attacker who somehow gains full access control still cannot destroy those backups.

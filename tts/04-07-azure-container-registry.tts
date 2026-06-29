@@ -1,0 +1,7 @@
+Azure Container Registry.
+
+Azure Container Registry is the O-C-I image registry. It comes in three tiers. Basic is single-region, for dev-and-test. Standard is production-grade, with higher throughput and storage. And Premium adds geo-replication — multi-region replicas under one logical name — along with content trust for signed images, private endpoints, customer-managed encryption keys, and tasks, which build, test, and patch images on a schedule or on a git push.
+
+Two features really earn their keep in real deployments. Geo-replication means you push once to your registry's name and then get a fast local pull in every replicated region; clusters in different regions automatically pull from the nearest replica. That is Premium-only. And registry tasks run a container build in the cloud on a git push or on a schedule. The killer pattern there is base-image update tasks: when Microsoft publishes a freshly patched runtime image, the task rebuilds every downstream image that uses it as a base and re-pushes them — so your whole fleet stays patched without anyone touching a Dockerfile.
+
+For a cluster or a Container App to pull from the registry, the best authentication is a managed identity together with the Acr-Pull role — no admin user, and no credentials sitting in pipelines.

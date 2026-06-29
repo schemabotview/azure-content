@@ -1,0 +1,11 @@
+Azure Data Factory.
+
+Azure Data Factory is the no-code-to-low-code extract-transform-load and extract-load-transform orchestration service. The same engine sits inside Synapse Pipelines and Fabric Data Factory; standalone Data Factory is still what most non-Fabric analytics builds use.
+
+It has four core concepts. Linked services are connection strings to data stores and compute — a storage account, a S-Q-L database, a Databricks workspace, a software-as-a-service source. Datasets are typed pointers at locations within a linked service — a specific table, or a folder of C-S-V files. Pipelines are orchestrations of activities — copy, lookup, for-each, web call, stored procedure, a Databricks notebook, or a mapping data flow. And triggers fire pipelines on a schedule, on a tumbling window, or on an event, such as a blob landing in a container.
+
+Mapping data flows are no-code, Spark-backed transformations: you draw a directed acyclic graph — select, join, derive a column, sink — and Data Factory runs it on a managed Spark cluster.
+
+Integration runtimes are where activities actually execute. The Azure integration runtime is managed compute in a region for Azure-to-Azure activities. The self-hosted integration runtime is an agent you install on a machine in your own network, on-premises or in a virtual network, for hybrid sources. And the Azure-S-S-I-S integration runtime runs legacy S-S-I-S packages lifted from on-premises S-Q-L Server.
+
+For comparison: Data Factory is like Amazon's Glue, Step Functions, and Data Pipeline combined. Its low-code visual experience is the selling point — Glue is more code-first.

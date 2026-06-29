@@ -1,0 +1,7 @@
+Azure content delivery network, and why it is mostly gone.
+
+Historically, Azure C-D-N was a separate product with three providers — Microsoft, Verizon, and Akamai. The Verizon and Akamai profiles have been retired, and the remaining Microsoft profile is being superseded by Azure Front Door Standard and Premium, which absorbed the entire content-delivery feature set.
+
+So if you see Azure C-D-N in older documentation, or in an existing tenant, treat it as a deprecated path. New deployments should use Front Door, which gives you content delivery, a web application firewall, anycast routing, and a rules engine all in one product.
+
+For comparison: there is no longer a standalone content-delivery network on Azure to compare against CloudFront — Front Door is the content-delivery network now.

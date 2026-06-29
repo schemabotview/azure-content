@@ -1,0 +1,9 @@
+Azure D-N-S.
+
+Azure D-N-S hosts authoritative D-N-S zones, both public — delegated from top-level domains like dot-com or dot-io — and private, resolvable only inside the virtual networks you link them to.
+
+Three record types are worth knowing beyond the obvious A, quad-A, C-name, and text records. Alias records are special A or quad-A records that point directly at an Azure resource — a public I-P, Front Door, Traffic Manager, an App Service, or a content-delivery endpoint — and the D-N-S answer follows that resource's address automatically, with no time-to-live gotchas when the resource scales or moves. Apex records solve a classic problem: the zone apex, like contoso dot com, cannot hold a C-name by the R-F-C, but an alias record lets you point the apex at a Traffic Manager or Front Door without hand-managing A-records. And auto-registration, for private zones, lets virtual-network-attached resources self-register their hostnames, so machines in a network resolve each other by name without anyone editing the zone.
+
+Private D-N-S zones are the unsung hero of private-endpoint deployments. Every Azure platform service that supports Private Link has a corresponding private-link zone that you link to your virtual networks, so that clients resolve to the private address.
+
+And the Azure Private D-N-S Resolver is a managed forwarder you place in the hub network for cross-network, hybrid, or split-horizon resolution. Before it existed, the standard pattern was a Linux machine running BIND in the hub — the Private D-N-S Resolver replaces that machine with a managed service.

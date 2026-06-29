@@ -1,0 +1,13 @@
+Diagnostic settings, the Activity Log, and resource logs.
+
+Every Azure resource emits two kinds of logs — and one of them you have to ask for.
+
+The Activity Log is the subscription-level management-plane log. It records every Azure Resource Manager call — who created what, when, and from where. It is free to read and retained for ninety days, and you send it to a Log Analytics workspace through a diagnostic setting if you want longer retention or K-Q-L joins.
+
+Resource logs are the data-plane, per-resource logs — storage reads, App Service H-T-T-P logs, Key Vault audit events, Azure S-Q-L audit events, and so on. These are off by default. You turn them on through diagnostic settings on each resource.
+
+A diagnostic setting picks log categories and routes them to one or more destinations: a Log Analytics workspace, the default, queryable with K-Q-L; a storage account, for cheap archival; an Event Hub, to stream to a third-party S-I-E-M like Splunk or Elastic, or to your own consumer; or a partner integration like Datadog or Logz.io.
+
+The operational pattern is to enforce diagnostic settings through policy — an Azure Policy with the deploy-if-not-exists effect that automatically creates a setting on every new resource of a given type. Do not expect engineers to remember to turn them on; wire them through policy.
+
+The terminology trips people up. The Activity Log is the management plane; resource logs are the data plane. If the question is who deleted a resource, the answer is in the Activity Log. If the question is who read a secret, the answer is in Key Vault's resource log — but only if you turned it on.

@@ -1,0 +1,13 @@
+Azure Event Grid — publish-subscribe for system events.
+
+Event Grid is the push-based, lightweight event router. It is built for reactive scenarios — when a blob is uploaded, run this Function; when a resource is created, notify Logic Apps; when a custom event fires, fan it out to four subscribers.
+
+The architecture is push, not pull. Subscribers register a webhook — a Function, a Logic App, an Event Hub, a Service Bus queue, or a custom H-T-T-P-S endpoint — and Event Grid posts events to it, with retry and exponential backoff. Filtering happens at the subscription, by subject, event type, or advanced property filters.
+
+There are three sources of events. System topics are where Azure resources publish events automatically — a storage blob created or deleted, a Key Vault secret expiring, a resource created in a resource group; you just subscribe and react. Custom topics are where you publish your own events, like order-created or user-registered. And domains provide multi-tenant custom-topic management: one publishing endpoint with per-tenant subscriptions.
+
+There are two event schemas: the original Event Grid schema, and Cloud Events one point zero, the C-N-C-F standard, which is recommended for portability.
+
+Crucially, Event Grid is for event notifications, not durable work queues. Each event is small — up to sixty-four kilobytes — the goal is fast fan-out with at-least-once delivery, and failed deliveries dead-letter to a storage account if you configure it. If a message represents work that must complete, use Service Bus instead; if it represents something happened, react if you want, then Event Grid is the fit.
+
+For comparison: Event Grid is like EventBridge. The model — system events, plus custom events, plus filtered subscriptions — is virtually identical.

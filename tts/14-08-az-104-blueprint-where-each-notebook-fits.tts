@@ -1,0 +1,7 @@
+The A-Z one-oh-four blueprint — where each notebook fits.
+
+The A-Z one-oh-four, Azure Administrator, exam tests operational competence across the platform. The blueprint clusters into five areas, and here is how this series maps onto them.
+
+Managing Entra I-D identities maps to notebook two, which covers Entra I-D, role-based access control, policy, and management groups. Managing governance and subscriptions maps to notebook one, for the hierarchy and regions, notebook two, for policy, locks, and tags, and notebook twelve, for the Activity Log. Implementing and managing storage maps to notebook five — accounts, redundancy, blobs, Files, lifecycle, and shared access signatures. Deploying and managing compute maps to notebook three, for virtual machines, scale sets, and availability, and notebook four, for App Service, Functions, and containers. Configuring virtual networking maps to notebook six, for virtual networks, security groups, routes, peering, and the V-P-N and ExpressRoute gateways, and notebook seven, for the load balancer, Application Gateway, Front Door, and D-N-S. And monitoring and maintaining Azure maps to notebook twelve, for Monitor, Log Analytics, Application Insights, and alerts, and notebook thirteen, for Backup and Site Recovery.
+
+Notebooks eight, nine, ten, eleven, and this one extend beyond the A-Z one-oh-four blueprint into the developer, architect, security, and data-engineer exam territory. Studying them anyway gives you the architectural context that turns brittle exam knowledge into durable platform understanding.

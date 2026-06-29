@@ -1,0 +1,11 @@
+Blob storage.
+
+Blob is Azure's object store and the workhorse of the storage account. There are three blob types, chosen at create time. Block blobs are most blobs — optimised for upload, parallelisable, and versioned — and you use them for documents, images, backups, parquet, and logs. Append blobs are write-once-per-block and optimised for log ingestion, where each append is atomic and ordered. And page blobs support random read and write of fixed-size pages; they back unmanaged virtual hard disks, and you rarely create them by hand any more.
+
+Within block blob, each object carries an access tier that trades latency for storage cost. The Hot tier returns the first byte in milliseconds, has the highest storage cost but cheap reads, and suits frequently-accessed data. The Cool tier also returns in milliseconds, costs less to store but more to read, and suits data accessed roughly monthly. The Cold tier is cheaper still to store with higher read costs, for data accessed about quarterly. And the Archive tier is the cheapest to store but the most expensive to read, for data accessed maybe once a year.
+
+The crucial distinction: Hot, Cool, and Cold are all online — the first byte returns in milliseconds. Archive is offline. To read an archived blob you must issue a rehydrate operation that takes hours, during which the blob is simply unreadable. So treat Archive like tape, not like cold storage.
+
+Lifecycle-management policies move blobs between tiers automatically as they age. A classic policy moves a blob to Cool after thirty days, to Cold after ninety, to Archive after a hundred and eighty, and deletes it after seven years. You write the rules as jason, and the storage service evaluates them once per day.
+
+For comparison: the tiers map almost directly onto Amazon's. Hot is like S-3 Standard, Cool is like Standard Infrequent Access, Cold is like One Zone Infrequent Access or Glacier Instant, and Archive is like Glacier Flexible or Deep Archive. The lifecycle rules look nearly identical too.

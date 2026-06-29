@@ -1,0 +1,7 @@
+Azure Databricks.
+
+Azure Databricks is the Databricks lakehouse platform deployed on Azure, with first-party billing through Microsoft. It is the gold standard for serious data engineering, machine learning, and lakehouse analytics — and a frequent alternative to Synapse Spark for shops that have made the Databricks bet.
+
+The core abstractions are these. The workspace is the user interface plus the management plane. Clusters are Spark clusters — interactive, job, or serverless — that autoscale and spin down when idle. Delta Lake provides A-C-I-D transactions over parquet in your storage, and it is the format every cluster reads. Unity Catalog is the central metastore, governance, lineage, and access-control layer across workspaces and clouds; it replaces the legacy Hive metastore, and Microsoft's clear direction is Unity-everywhere. And M-L-flow gives built-in experiment tracking and a model registry.
+
+Databricks versus Synapse Spark: Databricks has the longer pedigree, the deeper feature set, the Photon engine, Unity Catalog, and Mosaic machine learning. Synapse Spark is integrated tightly with the rest of Synapse. For pure data-engineering and machine-learning platforms at scale, Databricks usually wins; for tight Power B-I and Fabric integration, Synapse or Fabric does.

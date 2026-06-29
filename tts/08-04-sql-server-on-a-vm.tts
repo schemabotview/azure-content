@@ -1,0 +1,9 @@
+S-Q-L Server on a virtual machine.
+
+S-Q-L Server on Azure virtual machines is the infrastructure-as-a-service option. You install S-Q-L Server on a Windows or Linux machine — or, more often, deploy from a marketplace image that pre-installs it — attach Premium solid-state version-two disks, and you have a S-Q-L Server you fully control.
+
+Reach for it in three situations. When you need a feature that Managed Instance does not yet support — distributed transactions across heterogeneous boxes, certain common-language-runtime scenarios, or very specific version requirements. When you need full system-administrator access for an independent-software-vendor product that demands it. Or when the licensing economics work out better with Azure Hybrid Benefit on Windows and S-Q-L together.
+
+Avoid it whenever Managed Instance or Azure S-Q-L Database fits — every day of system-administration work you sign up for is a day you do not get back.
+
+For comparison: S-Q-L on a virtual machine is like self-managed S-Q-L Server on E-C-2; Managed Instance is like R-D-S Custom for S-Q-L Server, the closest analogue with some caveats; and Azure S-Q-L Database is like regular R-D-S S-Q-L Server, or an Aurora-style design at the Hyperscale tier.

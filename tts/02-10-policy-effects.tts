@@ -1,0 +1,17 @@
+Policy effects.
+
+The effect is what a policy rule actually does when its if-condition matches. Here are the ones you will use most.
+
+Audit logs a non-compliance event but still allows the action. It is safe to deploy, because it gives you data without breaking any workloads.
+
+Deny blocks the request at the Azure Resource Manager layer, before the resource provider ever sees it. It is the most powerful effect and the easiest to misuse, so the discipline is to start in Audit, validate the false-positive rate, and only then switch to Deny.
+
+Append adds fields to a resource as it is being created — for instance, forcing an environment tag to a default value.
+
+Modify is like Append, but it can also edit existing resources through a remediation task. It is used for standardising tags, enabling diagnostic settings, and similar fixes.
+
+Deploy-if-not-exists watches for a matching resource and, when one appears, deploys a related resource alongside it. The classic example: when a virtual machine is created, deploy the Log Analytics agent extension onto it. This effect requires a managed identity on the policy assignment so it has permission to deploy. Audit-if-not-exists is the same idea, but it only logs rather than deploying.
+
+Exemptions let you carve out specific scopes or resources from a policy assignment without removing the assignment itself. They are auditable — each one carries a category and an expiry date — which keeps those we'll-fix-it-later exceptions visible rather than forgotten.
+
+The order in which effects evaluate matters. First Disabled, then Append and Modify, which transform the request; then Deny, which can block it; and finally audit-if-not-exists and deploy-if-not-exists, which react after creation. That ordering is what lets you compose policies that, say, append a default tag and then deny if the value is still wrong — both effects fire, in that sequence.

@@ -1,0 +1,9 @@
+Network security groups and application security groups.
+
+A network security group is a stateful firewall you attach to a subnet, to a network interface card, or to both. Its rules are five-tuple matches — source, source port, destination, destination port, and protocol — each set to allow or deny, and they are evaluated in priority order, where the lowest number wins.
+
+Three rule sources tend to surprise newcomers. The first is service tags — symbolic names for Microsoft's I-P ranges, like Storage, Azure Key Vault, S-Q-L, Internet, or Virtual Network. Microsoft updates the underlying ranges, so you do not have to. The second is the default rules. Every security group ships with three allow rules and three deny rules at the bottom of its list — allowing traffic within the virtual network, allowing the Azure load balancer, and then denying everything else, with outbound counterparts. You cannot delete them; you can only override them with higher-priority rules. The third is effective rules. When a security group is attached at both the network-card and the subnet level, both must allow the traffic — so use the effective-security-rules view to see what is actually happening.
+
+Application security groups let you write rules against logical groups of network cards rather than I-P ranges. Tag the cards of every web-tier machine as web, and every database machine as database, and then write a rule like, allow the web group to reach the database group on port fifty-four thirty-two. When the cluster scales out, new cards inherit the tag, and the rule keeps working with no I-P juggling.
+
+For comparison: a network security group is roughly an Amazon security group and a network access control list combined; and an application security group is roughly the security-group-referencing-a-security-group pattern, but as a first-class object.

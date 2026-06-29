@@ -1,0 +1,11 @@
+Azure Service Bus — enterprise messaging.
+
+Service Bus is the classic enterprise message broker: it speaks A-M-Q-P, and it offers first-in-first-out ordering, sessions, transactions, dead-letter queues, and duplicate detection. It is what you reach for when each message represents a unit of work that must be reliably processed, exactly once, in order, with no loss.
+
+There are two messaging primitives. Queues are point-to-point: one or more producers write, and one consumer, or a competing-consumer pool, reads, with each message going to exactly one receiver. Topics and subscriptions are publish-subscribe: producers publish to a topic, and multiple subscriptions filter and receive their own copy — and behind the scenes, each subscription is itself a queue with filter rules.
+
+Several features matter for real workloads. Peek-lock receive has the receiver lock a message for a configurable duration, completing it on success and abandoning it on failure — that is the default, and it gives at-least-once delivery. Sessions group messages by a session I-D so one consumer processes them in order — that is the Service Bus way to do per-key first-in-first-out. The dead-letter queue is a sibling of every queue, where messages that fail delivery too many times, or that you explicitly dead-letter, land for you to inspect, fix, and re-enqueue. Duplicate detection, based on the message I-D over a configurable window, eliminates the sender-retried-so-now-we-have-two problem. Scheduled enqueue lets you drop a message that becomes visible at a future time. And transactions give you an atomic send and receive across multiple entities in the same namespace.
+
+There are three tiers: Basic, which is queues only with no topics; Standard, the full feature set on shared infrastructure; and Premium, which gives dedicated capacity, predictable latency, geo-disaster recovery, and virtual-network integration. Premium is the production tier for anything important.
+
+For comparison: Service Bus is like Amazon's S-Q-S for queues and S-N-S for topics merged into one product, with stronger ordering and transactional guarantees.

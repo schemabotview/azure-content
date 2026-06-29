@@ -1,0 +1,9 @@
+Azure Event Hubs — big-data streaming.
+
+Event Hubs is the high-throughput, append-only event ingestion service. Think millions of events per second, from devices, clickstreams, or logs, flowing into one durable stream that downstream processors read at their own pace.
+
+The model is a partitioned log, and it is deeply Kafka-like. Partitions are fixed at create — one to thirty-two for Standard, more for Premium and Dedicated — and throughput scales with the partition count; each event lands on exactly one partition, picked by a partition key for ordering, or round-robin for spread. Consumer groups each read the full stream independently, with their own offset — five per Standard, twenty per Premium. Capacity comes in throughput units, or processing units on Premium, where one throughput unit is one megabyte per second of ingress and two megabytes per second of egress, while Dedicated is single-tenant clusters. Capture streams the events automatically into Data Lake Storage or Blob, with no consumer code needed for the archive-everything-to-the-lake pattern. And the Kafka surface means Event Hubs speaks the Kafka protocol on a separate endpoint, so existing Kafka producers and consumers work unchanged — which is the most common reason to choose Event Hubs over Service Bus for a streaming workload.
+
+Event Hubs retains events for a configurable window — one to ninety days on Premium — and consumers track their own offsets. There is no concept of the event was processed. If you need acknowledgment-per-message semantics, Service Bus is the right tool, not Event Hubs.
+
+For comparison: Event Hubs is like Kinesis Data Streams and M-S-K in one product, and Capture is like Kinesis Firehose.

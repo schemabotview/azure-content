@@ -1,0 +1,15 @@
+Egress — Azure Firewall, network virtual appliances, and the nat gateway.
+
+There are several ways for machines in a private subnet to reach the internet.
+
+The simplest is a public I-P on each machine — but it is the least secure and the hardest to audit, so avoid it for production.
+
+A nat gateway is a managed, stateful, outbound-only network-address translator. You attach it to a subnet, and all egress from that subnet leaves through the gateway's pool of public I-P addresses. It scales transparently and charges per gigabyte processed. It is the right default for outbound-only traffic that does not need layer-seven inspection.
+
+Azure Firewall is a managed layer-three-to-seven firewall with fully-qualified-domain-name filtering, a threat-intelligence feed, intrusion detection and prevention, and — on the Premium tier — T-L-S inspection. It lives in a dedicated firewall subnet and receives traffic through a user-defined route. It comes in Basic, Standard, and Premium tiers, and Premium is what most enterprises actually run.
+
+A network virtual appliance is a third-party firewall image — from Palo Alto, Fortinet, or Check Point — deployed on machines. Use it when you already standardise on a vendor and want the same policy on-premises and in the cloud.
+
+One more piece: Azure Firewall Manager centralises firewall policy across virtual networks and Virtual W-A-N hubs. Do not confuse it with Azure Firewall itself — the manager is the policy plane, while the firewall is the data plane.
+
+For comparison: the nat gateway maps directly onto Amazon's nat gateway, and Azure Firewall is roughly Amazon's Network Firewall plus some web-application-firewall behaviour.

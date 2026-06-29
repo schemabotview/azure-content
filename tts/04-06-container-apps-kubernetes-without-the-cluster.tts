@@ -1,0 +1,11 @@
+Container Apps — Kubernetes without the cluster.
+
+Azure Container Apps is the serverless container platform: scale-to-zero, KEDA-driven autoscale, traffic-splitting between revisions, and built-in Dapr — all without you ever seeing the underlying Kubernetes.
+
+The model has a few pieces. A Container App Environment is the trust and networking boundary — one virtual network and one Log Analytics workspace — and multiple Container Apps share it. A Container App itself is a service: a container image, scale rules, ingress configuration, and revisions, which are immutable snapshots of the configuration. You can split traffic, say ninety to ten, across two revisions for blue-green or canary releases. The scale rules speak KEDA, so you scale on H-T-T-P concurrency, queue depth, a custom metric, or a cron schedule, and you scale to zero when idle — paying nothing until the next request arrives. And Dapr sidecars are first-class: enable Dapr and you get service invocation, publish-and-subscribe, a state store, and bindings, with zero infrastructure setup.
+
+The trade-off against Kubernetes is less control: you do not write raw Kubernetes manifests, you cannot run privileged sidecars, and you cannot tune the kubelet. The trade-off against App Service is that you ship containers, not buildpacks: you give up the language-runtime conveniences but gain the ability to ship any image.
+
+Container Apps is the right default for new microservices today. Drop down to Kubernetes only when a specific feature forces you there.
+
+For comparison: Container Apps is roughly E-C-S Fargate plus CodeDeploy traffic shifting, with Dapr as the value-add.

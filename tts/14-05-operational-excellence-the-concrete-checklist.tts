@@ -1,0 +1,17 @@
+Operational excellence — the concrete checklist.
+
+Everything is in infrastructure as code: Bicep modules per workload, landing zones from Cloud Adoption Framework templates, and any manual portal change flagged and reverted.
+
+Pipelines deploy via OpenID Connect, using short-lived tokens and least-privilege role assignments per environment.
+
+Deployments are safe: slot swaps, revisions, or rolling upgrades with health gates, and a what-if diff on every pull request.
+
+Observability is on by default: a diagnostic-settings policy with the deploy-if-not-exists effect, one Log Analytics workspace per environment, and workspace-based Application Insights with auto-instrumentation.
+
+Alerts are wired to action groups with severity-aligned routing, and smart detection runs on every Application Insights instance.
+
+Runbooks live as workbooks, not as Word documents.
+
+Service Health alerts cover the regions you live in.
+
+And you run drills — disaster recovery quarterly, restore monthly, and chaos exercises ad hoc.

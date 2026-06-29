@@ -1,0 +1,15 @@
+Reading an Azure scenario question.
+
+The A-Z one-oh-four, and most Microsoft certification exams, lean on multi-sentence scenarios with a constraint and a goal. Here is the pattern that turns reading time into accuracy.
+
+First, find the verb. Phrases like, you need to ensure, to provide, or to prevent, tell you the goal — so skim past everything that does not shape the answer until you have found it.
+
+Second, highlight the constraints — least privilege, with minimum effort, no downtime, cost-effective, no public address. Each constraint eliminates options.
+
+Third, match the constraint to a service, not to a feature. Globally available, edge-cached, with a web application firewall points to Front Door, not Application Gateway. Reliable message processing with order points to Service Bus, not Event Grid.
+
+Fourth, eliminate by capability mismatch. If an option simply cannot do what is asked — a Basic Load Balancer has no zone redundancy, a Cosmos free tier does not support multi-region — strike it. You can usually eliminate two of the four options on capability alone.
+
+Fifth, decide between the survivors on the constraint. Minimum effort favours a managed service over infrastructure-as-a-service. Cost-effective favours a Standard tier over Premium, unless a Premium-only feature is mentioned. No downtime favours blue-green or canary over in-place.
+
+Most scenarios reward recognising which Azure noun the question describes. If the right noun is already in your head — and the previous notebooks put it there — the question becomes a translation exercise rather than a guess.

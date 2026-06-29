@@ -1,0 +1,15 @@
+Conditional Access and multi-factor authentication.
+
+Authentication in Entra I-D is governed by Conditional Access policies — Microsoft's policy language for the idea, if signal X is present, then require action Y. Every such policy has three parts.
+
+Assignments describe who and what the policy applies to: which users, groups, applications, devices, locations, and sign-in risk levels.
+
+The grant access controls describe what must be true to allow access: multi-factor authentication, a compliant device, a hybrid-joined device, or an approved app.
+
+The session access controls describe what restrictions apply once access has been granted: session lifetime, how often you must sign in again, and app-enforced restrictions.
+
+Some policies you will see in practice: all users must use multi-factor authentication for the Azure portal; admin roles must use phishing-resistant multi-factor authentication, such as a fido-two key or Windows Hello; sign-ins from outside trusted countries are blocked or forced to step up their authentication; and mobile-device access requires that the device be marked compliant by Intune.
+
+Conditional Access evaluation is always on: every single sign-in is evaluated against every applicable policy. Multiple policies combine — a sign-in must satisfy all of the grant controls from all of the applicable policies. That makes the ordering of policies irrelevant, but it also makes the emergent behaviour subtle, so the What-If tool in the Entra portal is your friend when policies start interacting.
+
+One historical note. Security defaults is a free, one-click baseline that requires multi-factor authentication for all users and blocks legacy authentication. Use it for small tenants that do not have P-one licences. Tenants that do have Conditional Access licences should disable security defaults and write explicit policies instead.

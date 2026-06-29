@@ -1,0 +1,9 @@
+Virtual networks and subnets.
+
+A virtual network is a private address space — R-F-C nineteen-eighteen I-P version four, with optional version six — scoped to a single region and subscription. You pick an address range at create time, say ten dot fifty dot zero dot zero slash sixteen, and you carve subnets out of it. Any resource you place in a subnet gets a network interface card with a private address from that subnet's range.
+
+Three properties of subnets are painful to un-pick later. The first is size. Azure reserves five addresses in every subnet — on a slash-twenty-four, those are the dot-zero, dot-one, dot-two, dot-three, and dot-two-fifty-five. A subnet you find under-specced six months in is expensive to grow. The second is delegation. Some platform services — App Service virtual-network integration, Container Apps, and the flexible-server version of Azure Database for PostgreSQL — require a delegated subnet they own exclusively, and once delegated, no other resource can join it. The third is service association: a subnet can hold either network interface cards, or a specific service like an Azure Bastion or a V-P-N gateway — never both.
+
+Address-space planning matters more than it looks. Virtual networks that need to peer must have non-overlapping ranges. If every team grabs ten dot zero dot zero dot zero slash sixteen, your peering story dies on day one. So plan a single organisation-wide R-F-C nineteen-eighteen allocation up front — a slash-fourteen or slash-thirteen that you carve slash-sixteens out of, one per workload — and stick to it.
+
+For comparison: a virtual network is like a V-P-C, and a subnet is like a subnet — except that Azure subnets are not zonal. A subnet spans the whole region, and zone placement is decided per resource.

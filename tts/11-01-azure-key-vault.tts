@@ -1,0 +1,13 @@
+Azure Key Vault.
+
+Azure Key Vault stores three classes of cryptographic material. Keys are asymmetric — R-S-A or elliptic curve — or symmetric, like A-E-S on a managed hardware security module; they are used for encrypt and decrypt, sign and verify, and wrap and unwrap, and customer-managed-key scenarios for storage, disk, and S-Q-L point at a key here. Secrets are opaque strings up to twenty-five kilobytes — connection strings, A-P-I tokens, anything you cannot eliminate with a managed identity. And certificates are X five-oh-nine certificates with their private key, which auto-renew through integration with public certificate authorities like DigiCert and GlobalSign, or through the App Service managed-certificate path.
+
+Key Vault itself comes in two forms. The Standard or Premium vault is multi-tenant key storage — software-backed on Standard, hardware-security-module-backed on Premium, where Premium uses FIPS one-forty-dash-two level-two validated modules shared across tenants. Managed hardware security module is single-tenant, a dedicated cluster at FIPS one-forty-dash-two level three, required for regulated workloads that mandate exclusive use; it is expensive, billed per hour, so reserve it for genuine compliance need.
+
+Soft delete and purge protection are the lifesaving features. Soft delete retains deleted vaults and objects for seven to ninety days, and purge protection blocks the permanent delete during that retention window. Microsoft now requires both on vaults that back encryption for managed services — without them, an accidental delete could orphan production data.
+
+On the access model, Key Vault supports two modes: the legacy access policies, a one-to-one principal-to-permissions mapping, and role-based access control, which uses Azure's normal access control. Role-based access control is the current recommendation for new vaults, and Microsoft is steering everyone off access policies. Roles like Key Vault Secrets User, Crypto Officer, and Certificates Officer keep the data-plane permissions separate from the management plane.
+
+Key rotation for keys is automatic once you set a rotation policy: Key Vault generates a new version at the configured interval, and consumers that reference the key without a version pick up the new one on their next call. For secrets, rotation requires a custom job — a Function or Logic App — that generates the new value and updates the downstream service.
+
+For comparison: Key Vault is like Amazon's Secrets Manager and Key Management Service combined, and managed hardware security module is like CloudHSM.

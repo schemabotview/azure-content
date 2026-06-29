@@ -1,0 +1,9 @@
+Azure Site Recovery.
+
+Azure Site Recovery replicates workloads to a secondary region — or from on-premises into Azure — and orchestrates the failover. In its model, a Recovery Services vault in the target region holds the replication state. For each protected machine, it replicates the disks asynchronously to the target, typically achieving a recovery point of seconds to a few minutes. Replication groups and recovery plans orchestrate multi-machine, multi-tier failovers in dependency order — database before app, app before web.
+
+There are three kinds of failover. A test failover boots a copy in an isolated network to validate without affecting production — practise it quarterly. A planned failover is a clean swap when you know an outage is coming. And an unplanned failover is the actual disaster path, where the recovery point is the latest replicated state.
+
+Site Recovery is also Microsoft's preferred path for migrating virtual machines into Azure: install the agent on-premises, let it replicate to Azure, then fail over as the cutover. There is more on migration shortly.
+
+For comparison: Site Recovery is like Amazon's Elastic Disaster Recovery, and Azure Backup is like Amazon's Backup.

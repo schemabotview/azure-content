@@ -1,0 +1,13 @@
+Regions, geographies, and availability zones.
+
+Azure runs in more than sixty regions around the world. Those regions are grouped into geographies — the United States, Europe, India, and so on — and a geography respects data residency boundaries. A region itself is a cluster of datacenters within a single metro area, wired together with low-latency fibre, that presents itself to you as one deployment target with a name like East U-S or West Europe.
+
+Inside a region, Microsoft gives you two ways to isolate failures, and people often confuse the two.
+
+The first is availability zones. An availability zone is a physically separate datacenter within one region, with its own independent power, cooling, and network. An availability-zone-enabled region has three of them. A zone-redundant service — say a Standard Load Balancer, zone-redundant storage, or a zonal virtual machine scale set — can survive the loss of an entire datacenter transparently. Not every region has zones yet, so check the documentation when you pick one. Amazon's availability zones work the same way.
+
+The second is region pairs. This is Microsoft's older high-availability primitive. Each region is paired with another region in the same geography — East U-S with West U-S, for example, or North Europe with West Europe. The pairing powers cross-region replication features like geo-redundant storage, and it governs maintenance: Microsoft never patches both halves of a pair at the same time. Newer regions and Azure's strategic direction now favour availability zones, but pairs still underpin specific services and they remain relevant for the exam.
+
+Picture two regions side by side, each containing three zoned datacenters. Within a single region, the three zones give you high availability. Between the two paired regions, replication gives you disaster recovery.
+
+So the rule of thumb is simple. Use availability zones for high availability inside a region, and use a region pair, or another distant region, for disaster recovery across regions.

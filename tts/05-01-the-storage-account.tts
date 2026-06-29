@@ -1,0 +1,7 @@
+The storage account.
+
+A storage account is the namespace and the security boundary for blobs, files, queues, and tables. Its name is globally unique, because it backs the public U-R-L, and it must be D-N-S-safe: three to twenty-four characters, lowercase letters and numbers only.
+
+The kind of account decides which services and tiers are available to you. The default is general-purpose version two, which supports blobs, files, queues, and tables, all access tiers, and all redundancy options — pick this unless you have a reason not to. Premium block blob is solid-state-backed, giving sub-ten-millisecond latency for blob workloads with high transaction rates. Premium file shares are solid-state-backed for S-M-B or N-F-S shares that need low latency. And premium page blobs back unmanaged virtual hard disks — almost obsolete now that managed disks have taken over.
+
+An account exposes a separate endpoint for each service — one for blob, one for file, one for queue, and one for table — and each of those can be locked behind a private endpoint, so that traffic never traverses the public internet.

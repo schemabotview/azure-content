@@ -1,0 +1,15 @@
+Performance efficiency — the concrete checklist.
+
+Pick the right compute surface: Functions for sporadic event work, App Service for classic web, Container Apps for scale-to-zero microservices, and Kubernetes only when you genuinely need raw Kubernetes.
+
+Cache aggressively: Redis Premium for hot data, Front Door caching at the edge, and content-delivery-style caching for static assets.
+
+Use asynchronous patterns: Service Bus, Event Grid, and Event Hubs decouple the latency-sensitive paths from slow downstream work.
+
+Pick the right data engine per access pattern: Azure S-Q-L for online transaction processing, Cosmos for globally-distributed jason, Synapse or Fabric for analytics, Data Lake Storage generation two for the lake, and Cognitive Search for full text.
+
+Partition correctly: Cosmos partition keys with high cardinality and even access, and Event Hubs partition counts sized for peak throughput, not average.
+
+Write autoscale rules with cooldowns so they never flap — aggressive on scale-out, conservative on scale-in.
+
+And use Premium solid-state version two, or Ultra, for workloads whose disk is the bottleneck, with accelerated networking turned on for every machine.

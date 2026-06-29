@@ -1,0 +1,15 @@
+Choosing the right surface.
+
+The portfolio looks crowded until you map it to a simple decision tree.
+
+Ask first: is the workload event-driven, short-lived, and happy with cold starts? If yes, use Functions, on either the Consumption or Flex plan.
+
+If not, ask: is it a web app or R-E-S-T A-P-I in a supported runtime, with no special container needs? If yes, use App Service.
+
+If not, ask: is it a containerised microservice that should scale to zero and use Dapr? If yes, use Container Apps.
+
+If not, ask: do you need raw Kubernetes — operators, custom resource definitions, daemon sets, privileged sidecars, hand-tuned scheduling? If yes, use Azure Kubernetes Service.
+
+And if it is just a one-off container, a batch job, or a burst node for a cluster, use Container Instances.
+
+The mistake everyone makes once is reaching for Kubernetes for a three-service application. The cluster is real operational work, and the savings on the managed runtimes — App Service, Container Apps, and Functions — come precisely from not paying that operational tax. So treat Kubernetes as the high-ceiling default only for platforms big enough to amortise the cluster, and let the smaller patterns sit on the lighter surfaces above it.

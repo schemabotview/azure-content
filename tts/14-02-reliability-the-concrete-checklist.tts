@@ -1,0 +1,13 @@
+Reliability — the concrete checklist.
+
+Start with region and zone strategy: zone-redundant by default for production tiers — App Service Premium version three, scale sets in Flexible mode, Application Gateway version two, the Standard Load Balancer, zone-redundant storage — and multi-region, active-passive or active-active, for the tiers whose recovery targets demand it.
+
+Keep compute stateless. App Service, Container Apps, and Kubernetes scale horizontally, so put sessions in Redis, files in Blob or Files, and secrets in Key Vault — not on local disk.
+
+Replicate the data tier: Azure S-Q-L auto-failover groups, PostgreSQL Flexible Server with zone-redundant high availability and cross-region replicas, Cosmos D-B multi-region writes, and geo-zone-redundant storage.
+
+Use real health probes and circuit breakers. Load Balancer, Application Gateway, and Front Door probes should hit genuine health endpoints — checking that the database and dependencies are reachable — not just a bare connection.
+
+Do backup and restore drills: Azure Backup with an immutable vault, quarterly restore tests, and a documented recovery time and recovery point per workload.
+
+And run disaster-recovery exercises: a Site Recovery test failover every quarter, and chaos-style game days on the critical workloads.

@@ -1,0 +1,11 @@
+Microsoft Sentinel.
+
+Microsoft Sentinel is the cloud-native S-I-E-M — security information and event management — and S-O-A-R — security orchestration and automated response. It runs on a Log Analytics workspace and is priced per gigabyte ingested.
+
+It has four layers. Data connectors — around a hundred and fifty built in — pull logs from Azure, like the Activity Log, Defender for Cloud, Entra I-D sign-ins, Storage, and Key Vault; from other clouds, like Amazon CloudTrail and G-C-P; from Microsoft 365, like Defender X-D-R and Office; and from third parties like Palo Alto, Cisco, Okta, syslog, and the common event format. Analytics rules are K-Q-L queries that run on a schedule — say every five minutes — and create incidents when they match; Microsoft ships hundreds of rule templates that you customise to your environment. Incidents are the analyst workflow — triage, assign, investigate, close — where entities like users, I-P addresses, and hosts link to related events automatically. And playbooks are Logic Apps that automate the response — disable a user, isolate a host through Defender, post to Teams, open a ServiceNow ticket — triggered automatically from rules or manually from an incident.
+
+On top of that, user and entity behaviour analytics baselines normal behaviour and flags deviations; threat intelligence ingests indicators of compromise you upload or buy; and notebooks, built on Jupyter with connectors to the workspace, support ad-hoc hunting.
+
+Sentinel is the right call when you have several Azure subscriptions, or multi-cloud, or a security operations centre. For a single small subscription, Defender for Cloud's alerts may be enough.
+
+For comparison: Sentinel is like Amazon's Security Hub, Detective, EventBridge, and Athena queries — with the S-I-E-M and S-O-A-R experience genuinely more mature than the Amazon equivalents.

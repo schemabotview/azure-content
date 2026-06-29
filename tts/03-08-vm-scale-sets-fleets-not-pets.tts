@@ -1,0 +1,9 @@
+Virtual machine scale sets — fleets, not pets.
+
+A virtual-machine scale set is a managed group of identical machines that scale together. Behind the curtain it is a template — called the model — plus some number of instances. You change the model once, and the scale set reconciles every instance toward it.
+
+There are two orchestration modes, and the choice is permanent. Uniform orchestration is the classic mode: all machines are identical, fast to create, and optimised for thousands of instances of the same shape. In exchange you give up flexibility — no mixing of sizes, no per-instance tweaks. Flexible orchestration is the newer default: each machine is a first-class resource you can see in the resource group, you can mix sizes, you can pin some explicitly to zones, and you attach scale-set-style autoscaling only when you want it. Creating each instance is slightly slower, but the operational model is far easier to reason about. Use Flexible for new scale sets unless a specific feature forces you onto Uniform.
+
+Both modes spread instances across availability zones when you ask, place them in fault domains for rack-level redundancy, and present a single resource — the scale set — to access control and tagging.
+
+For comparison: a scale set is like an Amazon E-C-2 Auto Scaling Group. Uniform mode feels closer to a legacy auto-scaling group with launch configurations, while Flexible mode feels closer to a modern one with launch templates.

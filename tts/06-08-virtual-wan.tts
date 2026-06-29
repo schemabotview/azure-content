@@ -1,0 +1,9 @@
+Virtual W-A-N.
+
+Azure Virtual W-A-N is managed hub-and-spoke at planet scale. Instead of you building hubs in each region by gluing together peering, gateways, and firewalls, Virtual W-A-N gives you a virtual hub per region with several things built in: managed virtual-network connections, site-to-site and point-to-site V-P-N endpoints, ExpressRoute circuit attachments, Azure Firewall integration, and hub-to-hub global routing across Microsoft's backbone.
+
+There are two sizes — Basic, which is V-P-N-only, and Standard, which includes everything. Use Standard.
+
+Here is the pitch. A multinational with thirty branch sites and a dozen Azure regions sets up a Virtual W-A-N, attaches a hub per active region, connects each branch by V-P-N or ExpressRoute to the nearest hub, and lets Microsoft handle the routing between hubs. The alternative — building all of that by hand with peering and user-defined routes — is months of work and a permanent operational burden.
+
+For small footprints, though — one or two regions and a handful of networks — Virtual W-A-N is overkill, and classic hub-and-spoke is simpler and cheaper. The crossover point is somewhere around more than five regions, or more than ten branches.

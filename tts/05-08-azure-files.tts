@@ -1,0 +1,9 @@
+Azure Files.
+
+Azure Files is managed shared file storage that you mount over S-M-B or N-F-S. It has two performance tiers. The Standard tier is backed by hard disks, sized by capacity, and billed pay-as-you-go — good for low-throughput general-purpose shares. The Premium tier is backed by solid-state disks, where provisioned throughput and operations-per-second scale with the capacity you provision — good for high-input-output workloads.
+
+It speaks two protocols. S-M-B version three supports Windows and modern Linux and macOS clients, with identity integration through Entra Domain Services or on-premises Active Directory Kerberos; that is the default. N-F-S version four point one serves Linux and Unix workloads that need pozix semantics; it is Premium-only, and it has no identity integration, so authorisation is by network position — network security groups and private endpoints.
+
+There is also Azure File Sync, the hybrid feature. You install a sync agent on a Windows file server on-premises, point it at an Azure Files share, and the agent tiers cold files up to the cloud while leaving hot files local. Users still see one familiar network path, but storage costs collapse, because rarely-touched files leave the on-premises disk. It is the most common lift-and-shift for departmental file servers.
+
+For comparison: S-M-B shares are like FSx for Windows; N-F-S shares are like E-F-S, or FSx for Lustre or ONTAP; and File Sync has no direct Amazon equivalent.

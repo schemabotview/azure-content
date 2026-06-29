@@ -1,0 +1,7 @@
+Azure Backup.
+
+Azure Backup is the managed backup service. In its model, a Recovery Services vault — the classic one — or a Backup vault — the newer one, for Azure Files, blobs, disks, and PostgreSQL — holds the backups. Backup policies define the schedule, retention, and instant-restore window. Soft delete retains deleted backups for a minimum of fourteen days, and immutable vaults lock the policies against tampering — a ransomware defence, where even an Owner cannot shorten retention or delete the vault.
+
+As for what it backs up: virtual machines, via app-consistent snapshots from the backup extension — volume shadow copy on Windows, scripts on Linux. S-Q-L on a virtual machine, with log-shipping and point-in-time restore down to seconds. S-A-P Hana on a virtual machine, with the proper extensions. Azure Files, Blob, and Disks, through vault-based snapshots. PostgreSQL Flexible Server and other database services. And on-premises workloads, through the M-A-R-S agent or the M-A-B-S server.
+
+The crucial point: backup is not disaster recovery. It is point-in-time recovery for accidental deletes, ransomware, or corruption. Its recovery time is hours, and its recovery point is the schedule interval. For a lower recovery time and recovery point, you need Azure Site Recovery.

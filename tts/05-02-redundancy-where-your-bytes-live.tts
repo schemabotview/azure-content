@@ -1,0 +1,11 @@
+Redundancy — where your bytes live.
+
+Every storage account picks one redundancy option at create time, and that choice sets how many copies of your data exist and how widely they are spread.
+
+Locally-redundant storage keeps three copies inside a single datacenter; it survives a disk or rack failure, and it is the cheapest option. Zone-redundant storage also keeps three copies, but spreads them across three availability zones in one region, so it survives the loss of a whole datacenter — that is the right default for most production data.
+
+The geo options keep six copies. Geo-redundant storage holds three in the primary region and three in the paired region, surviving a full region failure, though the secondary is not readable until a failover. Read-access geo-redundant storage is the same, except the secondary endpoint is readable while the primary is still up. Geo-zone-redundant storage combines zone-redundant copies in the primary region with locally-redundant copies in the paired region, surviving both a datacenter and a region failure. And read-access geo-zone-redundant storage is that same combination with a readable secondary — the best mix of high availability and disaster recovery.
+
+A key subtlety: the geo options replicate to the paired region asynchronously, so the paired copy lags by seconds to minutes. That means a failover is not free of data loss. The read-access prefix is what exposes that read-only secondary endpoint, which is useful for read-heavy global apps. And customer-managed failover lets you trigger the primary-to-secondary swap yourself rather than waiting for Microsoft — but it is a one-way operation that loses the original primary, so test it before you ever need it.
+
+For comparison: locally-redundant storage is like S-3 in one availability zone; zone-redundant is like standard S-3; geo-redundant is like S-3 with cross-region replication; and read-access geo-redundant is like S-3 multi-region access points.

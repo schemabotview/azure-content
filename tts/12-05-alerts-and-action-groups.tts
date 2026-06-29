@@ -1,0 +1,9 @@
+Alerts and action groups.
+
+Alerts in Azure Monitor come in four flavours, and you will use all four. Metric alerts fire on a threshold over a metric — C-P-U above eighty percent for five minutes — and they are the cheapest and lowest-latency. Log alerts run a K-Q-L query on a schedule and fire when the result crosses a threshold. Activity Log alerts fire on specific management events, like a Key Vault being deleted. And smart-detection, or anomaly, alerts let Application Insights detect unusual behaviour — a response-time spike, a dependency-failure spike — without you defining the threshold.
+
+Alerts fire to action groups, which are reusable collections of notification destinations and response actions. Those can be email, S-M-S, a push to the Azure mobile app, or a voice call; a webhook to PagerDuty, Opsgenie, or a custom service; a Logic App, Function, Automation runbook, or an I-T-S-M ticket in something like ServiceNow; or an Event Grid topic for downstream processing.
+
+The pattern is to have a small number of action groups — production-critical, production-warning, non-critical-team — and bind every alert to the right one. Do not create a per-alert action group, or you will end up unable to change pager routing without touching dozens of resources.
+
+On top of that, alert-processing rules let you suppress alerts during maintenance windows, route different severities differently, and override action groups in bulk.

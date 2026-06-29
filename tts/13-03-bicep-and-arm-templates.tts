@@ -1,0 +1,9 @@
+Bicep and Azure Resource Manager templates.
+
+Infrastructure as code on Azure has two first-party options. Azure Resource Manager templates are jason, declarative, and the original — but verbose and harder to read. Bicep is a domain-specific language that transpiles down to those templates, with cleaner syntax, modules, type checking, and deployment-command integration; it is Microsoft's recommended infrastructure-as-code tool for Azure-only deployments.
+
+Most teams use either Bicep, for Azure-native work with less ceremony, or Terraform with the Azure-R-M provider, for multi-cloud, ecosystem, and state management. Pulumi and Crossplane have niches but smaller share.
+
+A few Bicep features are worth knowing. Modules are reusable, parameterised, composable units — the right unit of sharing across teams. What-if shows you exactly what will change before you apply, and you use it in continuous integration as a guard rail. Deployment scopes — resource group, subscription, management group, or tenant — shape which resource types you can deploy. Deployment Stacks are a newer feature that bundles a deployment with deny assignments, so the deployed resources cannot be modified out-of-band — and it supersedes Azure Blueprints. And Template Specs are versioned, shareable templates stored in a resource group, which teams reference as a module source.
+
+For comparison: Bicep occupies CloudFormation's domain as the native infrastructure-as-code tool, and Terraform usage is essentially identical on both clouds.

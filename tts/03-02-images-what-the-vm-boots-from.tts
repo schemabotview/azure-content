@@ -1,0 +1,13 @@
+Images — what the virtual machine boots from.
+
+Every virtual machine starts from a disk image, and there are three sources, ordered by how much of the image you control.
+
+Marketplace images come from Microsoft, Canonical, Red Hat, and third-party software vendors, who publish operating systems and pre-configured application images. They are versioned, and they give you the fastest possible start.
+
+Custom images are where you take a marketplace image, install your own runtime, generalise it with a tool like sysprep or the Linux agent, and capture it. That works well for one or two machines in a single region.
+
+The Azure Compute Gallery, formerly called the Shared Image Gallery, is the production way to manage custom images at scale. It holds image definitions, which describe the family, and image versions, which are timestamped snapshots, and it replicates them across regions and into availability zones. The images are versioned, signed, and consumable from any subscription in your tenant through access control.
+
+The practical pattern for a serious workload is this: bake a hardened operating-system image with a tool like Packer, publish it to a Compute Gallery, replicate it to every region you deploy in, and reference it by gallery image version from your scale set or template. Patch month then means publishing a new version, not editing an image in place.
+
+For comparison: marketplace images are like Amazon's public machine images; custom images are like private machine images; and the Compute Gallery is like Amazon's Image Builder combined with cross-region image copy.

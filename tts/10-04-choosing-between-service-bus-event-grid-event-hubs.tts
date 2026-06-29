@@ -1,0 +1,7 @@
+Choosing between Service Bus, Event Grid, and Event Hubs.
+
+Here is the picking rule, summarised. For a reliable command-or-work queue with ordering and retries, use Service Bus. For reactive notification of system or business events, use Event Grid. And for high-volume telemetry, log, or clickstream ingestion, use Event Hubs.
+
+Three useful questions get you there. First, is each message a unit of work that must complete, exactly-once or at-least-once? If so, that is Service Bus. Second, is each event a notification, and do you have several subscribers each doing something different? If so, that is Event Grid. Third, is the volume millions per second, where ordering and throughput matter more than per-message reliability? If so, that is Event Hubs.
+
+Real systems combine all three. A typical pattern: clickstream events flow into Event Hubs for analytics; key events fan out through Event Grid to downstream services; and one of those services is an order processor that pushes durable work onto a Service Bus queue for the warehouse. Each product earns its keep at its own layer.

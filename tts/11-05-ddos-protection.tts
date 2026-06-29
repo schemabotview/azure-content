@@ -1,0 +1,11 @@
+Distributed-denial-of-service protection.
+
+Every Azure region has distributed-denial-of-service protection Basic built in for free — it absorbs the volumetric noise that hits the platform fabric. You never see it; it just works.
+
+The paid tier, Standard, also called I-P Protection, adds several things. Adaptive tuning of the mitigation policy per public I-P, based on traffic baselining. Attack analytics — flow logs, mitigation reports, and post-attack analysis. Cost protection, where Microsoft credits the egress and scale-out costs you incur during an attack. And around-the-clock access to the rapid-response team during an active attack.
+
+There are two sizes in the Standard family. Network Protection covers all public I-P addresses in a virtual network under one plan, for a flat fee. I-P Protection charges per public I-P, useful when you have just a handful of high-value endpoints and do not need network-wide coverage.
+
+Anything internet-facing in production — Application Gateway, Front Door, or a load balancer with a public I-P — should be covered. Front Door has its own protection at the edge as part of the service, which is why Front Door plus Standard protection on the regional public I-Ps is a common stacked posture.
+
+For comparison: Basic is like Amazon's Shield Standard, and Standard is like Shield Advanced.

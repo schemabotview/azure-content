@@ -1,0 +1,9 @@
+Azure S-Q-L Managed Instance.
+
+Managed Instance is the answer to a specific problem: we have a S-Q-L Server today and we want a managed platform, but our apps use cross-database queries, S-Q-L Agent jobs, the common language runtime, Service Broker, or Linked Servers, and we cannot rewrite them.
+
+Managed Instance gives you the full S-Q-L Server instance surface — multiple databases under one logical instance, S-Q-L Agent, cross-database queries, Service Broker, Database Mail — running on managed infrastructure inside a virtual-network subnet you choose. Backups, patching, and high availability are Microsoft's job, while the instance-level features behave like classic S-Q-L Server.
+
+There are two tiers. General Purpose uses remote storage with a lower input-output ceiling — the cheaper default. Business Critical uses local solid-state disk with availability-group replicas, transaction-grade latency, and in-memory transaction support.
+
+The trade-offs against Azure S-Q-L Database are longer provisioning and scaling times, no Hyperscale tier yet, and a per-instance pricing model that is cheaper at scale, with many databases per instance, but pricier for one small database. The trade-off against S-Q-L on a virtual machine is that you give up system-administrator access, but you get back patching and high availability. Pick Managed Instance when you are migrating an existing S-Q-L Server estate and rewriting away from instance-level features would cost more than simply paying for it.

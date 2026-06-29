@@ -1,0 +1,9 @@
+App Service plans.
+
+Azure App Service runs web apps, R-E-S-T A-P-Is, and mobile backends in dot-net, Java, node-J-S, Python, P-H-P, and Ruby. Every App Service runs inside an App Service plan, which is the billing and capacity object. The plan is the virtual machine, or set of machines; the apps are the workloads riding on it. One plan can host many apps, and they share its C-P-U and memory.
+
+The tiers, in order of capability, run like this. Free and Shared are multi-tenant, with no service-level agreement and a time quota — demos only. Basic gives you dedicated machines with manual scale-out but no deployment slots — fine for dev-and-test. Standard adds five deployment slots, autoscale, and daily backups; it is the classic production tier. Premium version three offers faster machines, up to twenty slots, virtual-network integration, and zone redundancy; it suits most new production workloads. And Isolated version two, also known as App Service Environment version three, is single-tenant and deployed directly into your own virtual network, for workloads that cannot share a multi-tenant front-end — regulated, ultra-large, or traffic-isolated cases.
+
+There are two scaling dimensions. Scaling up means changing the plan's tier or size — bigger machines, more memory, more features — and it is restart-impacting. Scaling out means adding more identical instances of the plan; it is zero-impact when the instances sit behind the built-in load balancer, and it is what the autoscale rules drive.
+
+For comparison: Standard App Service is roughly Elastic Beanstalk; Premium version three with virtual-network integration is roughly Beanstalk with V-P-C configuration; and Isolated version two is roughly Beanstalk in a dedicated V-P-C. The closest analogue to App Service's developer experience, though, is actually App Runner.

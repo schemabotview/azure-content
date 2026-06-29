@@ -1,0 +1,11 @@
+Shared access signature tokens and access control.
+
+There are three ways to authorise a request to blob storage.
+
+The modern default is Entra I-D with role-based access control. The caller authenticates with their own identity — a user, a service principal, or a managed identity — and Azure checks role assignments like Storage Blob Data Contributor. There are no shared secrets to leak.
+
+Then there is the shared key — the account-wide master credential. Each account has two keys, so you can rotate one while the other is in use, but anyone holding a key has full access to everything. Treat it like a root password and rotate it aggressively; better still, disable shared-key access at the account level entirely and force identity-only authentication.
+
+Finally there is the shared access signature — a time-bounded, scope-limited U-R-L token. It comes in three flavours. A user-delegation signature is signed by an Entra I-D identity rather than the shared key, which makes it auditable and revocable by revoking that identity's permissions; it is the preferred flavour. A service signature is signed by the shared key and scoped to a single service. And an account signature is signed by the shared key and scoped to the entire account.
+
+Remember that a signature token embedded in a U-R-L is a bearer credential — anyone who sees it can use it. So always set the shortest practical expiry, restrict by I-P address where you can, scope it to the narrowest possible container or blob, and prefer user-delegation signatures over the service or account kinds.

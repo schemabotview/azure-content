@@ -1,0 +1,9 @@
+Azure Synapse Analytics.
+
+Azure Synapse Analytics is Microsoft's analytics platform — three compute engines plus an orchestration layer in one workspace.
+
+Dedicated S-Q-L pools, formerly called S-Q-L Data Warehouse, are a massively-parallel-processing columnar warehouse. You provision a fixed number of data-warehouse units and pay for them whether queries run or not — used for terabyte-to-petabyte structured warehouses queried by business intelligence. Serverless S-Q-L pools charge per terabyte scanned across files in the data lake; there is no provisioning, and you query parquet, C-S-V, or jason in the lake directly — perfect for ad-hoc work and data-engineering inspection. Apache Spark pools are fully managed Spark clusters supporting PySpark, Scala, dot-net for Spark, and R, with auto-scale and auto-pause — used for transformations and machine-learning feature engineering on the lake. And pipelines provide a built-in Data Factory experience for orchestration.
+
+Synapse Link is the headline integration — a managed change-feed pipe from Cosmos D-B, or from Azure S-Q-L or Dataverse, into Synapse, with no E-T-L to write. You query operational data analytically without affecting the operational workload.
+
+Microsoft's longer-term direction is Microsoft Fabric, which folds Synapse Spark, Data Factory, Power B-I, real-time intelligence, and lakehouse storage — called OneLake — into one software-as-a-service surface. Fabric is the recommended platform for new analytics builds; Synapse remains supported and is the right place for existing deployments.

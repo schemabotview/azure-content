@@ -1,0 +1,13 @@
+Hybrid identity — Entra Connect.
+
+Enterprises rarely start fresh. Most of them run on-premises Active Directory with thousands of user accounts, and they need those users to sign in to Azure and Microsoft 365 with the very same credentials they already use on their domain-joined laptops. Entra Connect is the synchronisation engine that bridges the two directories.
+
+There are three sign-in methods, listed here in order of operational simplicity.
+
+The first is password hash synchronisation. A hash of the user's password hash is synced up to Entra I-D, and authentication then happens entirely in the cloud. There is no on-premises dependency at sign-in time, so it survives a datacenter outage. This is the default and recommended choice.
+
+The second is pass-through authentication. Here Entra forwards the password to an on-premises agent, which validates it against Active Directory in real time. This is useful when policy forbids any password material from leaving the datacenter, but it requires that the on-premises agent be highly available.
+
+The third is federation, using Active Directory Federation Services. Entra redirects the sign-in to an on-premises federation farm. This is the most flexible option — it supports smart-card authentication and complex claims rules — but it is also the most operationally expensive, and Microsoft's direction is to move off federation for most cases.
+
+Entra Connect is now being superseded by Entra Cloud Sync, a lighter-weight agent for new deployments that handles multi-forest and filtered scopes more cleanly. If you are setting up hybrid identity in twenty twenty-six or later, start with Cloud Sync unless a specific feature forces you back onto the classic Connect.

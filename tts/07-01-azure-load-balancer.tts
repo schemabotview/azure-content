@@ -1,0 +1,13 @@
+Azure Load Balancer.
+
+Azure Load Balancer is the layer-four, regional load balancer — it works at the T-C-P and U-D-P level. It distributes inbound flows across a backend pool based on a hashed five-tuple. There is no application-layer awareness here, just very fast packet steering.
+
+There are two sizes, and the choice is permanent. Basic is free, with limited backends, no zone redundancy, and no service-level agreement — and it is being retired in September twenty twenty-five, so do not start anything new on it. Standard is production-grade: zone-redundant or zonal, with much higher backend limits, secure by default — meaning it denies everything unless an explicit rule allows it — support for high-availability ports, and integration with Standard public I-Ps.
+
+There are two configurations. A public load balancer has a public I-P on its frontend, taking inbound traffic from the internet to backend machines or scale sets. An internal one has a private I-P in a virtual-network subnet, used to balance traffic between tiers without exposing them.
+
+A few concepts run the whole thing. The frontend I-P configuration is the public or private addresses that listeners attach to. The backend pool is the set of network cards, addresses, or scale-set instances that receive traffic. The load-balancing rules map a frontend port to a backend port, each with a health probe and a session-persistence mode — none, client I-P, or client I-P plus protocol. And the health probes themselves — T-C-P, H-T-T-P, or H-T-T-P-S — mark backends in or out, so that a backend failing its probe stops receiving traffic.
+
+High-availability ports is a Standard-only mode where a single rule covers all ports and protocols on the frontend — useful for clustering a network virtual appliance behind the load balancer.
+
+For comparison: Azure Load Balancer is like Amazon's Network Load Balancer. The layer-four mental model and its role in an architecture are virtually identical.

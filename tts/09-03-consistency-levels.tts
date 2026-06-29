@@ -1,0 +1,9 @@
+Consistency levels.
+
+Cosmos exposes five consistency levels, from strictest to loosest.
+
+Strong consistency is linearisable: reads always see the latest committed write. It has the highest latency, and it is only available in a single region, or in multi-region without multi-write. Bounded staleness lets reads lag the write by at most some number of updates, or some amount of time — predictable and ordered, used for global apps that need a consistency budget. Session consistency is the default: a client always sees its own writes immediately, while other clients may lag briefly — the right choice for most user-scoped workloads. Consistent prefix means reads see writes in order but may lag, so you never see a write out of sequence. And eventual consistency is the cheapest and lowest-latency: reads may show old data, and may show writes out of order, for a window.
+
+Looser consistency costs fewer request units and gives lower latency. The picking rule: start with Session unless a workload requirement forces something stricter, and tighten only on the specific containers that need it.
+
+For comparison: DynamoDB exposes only strongly-consistent and eventually-consistent reads. Cosmos's five-level menu is genuinely more nuanced — useful when you need it, and more decisions when you do not.

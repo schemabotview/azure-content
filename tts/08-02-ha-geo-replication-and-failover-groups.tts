@@ -1,0 +1,9 @@
+High availability, geo-replication, and failover groups.
+
+Inside a region, every Azure S-Q-L Database tier gives you a high-availability service-level agreement. General Purpose uses zone-redundant storage; Business Critical and Hyperscale ship readable replicas across availability zones inside the tier itself.
+
+Across regions, two features stack. Active geo-replication gives you up to four secondary databases in other regions, kept current through asynchronous log shipping, and those secondaries are readable; you initiate the failover yourself. Auto-failover groups are a managed wrapper on top of geo-replication that add a read-write listener and a read-only listener — single hostnames whose D-N-S follows the failover — plus an automatic failover policy. Your application connects to the listener rather than to a region-specific endpoint.
+
+Be clear that failover is not free of data loss. The replication is asynchronous, so the recovery-point objective is typically seconds but can be longer under load. For workloads that need zero data loss on a regional failure, you must use a synchronous pattern at the application layer, or accept the trade-off.
+
+For comparison: General Purpose Azure S-Q-L Database is like R-D-S for S-Q-L Server in multi-zone mode; Hyperscale is like Aurora's architecture of compute plus log plus page servers; and auto-failover groups are like R-D-S multi-region failover with the listener built in.

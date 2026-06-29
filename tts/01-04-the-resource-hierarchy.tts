@@ -1,0 +1,15 @@
+The resource hierarchy.
+
+Every resource in Azure lives in a four-level hierarchy, and you should commit its shape to memory, because access control, policy, billing, and cost reporting all hang off it.
+
+At the very top sits the tenant. The tenant is your Entra I-D directory, and it forms a single identity boundary. Users, groups, and service principals all live here. One tenant can hold many subscriptions, but each subscription belongs to exactly one tenant.
+
+Below that are management groups. A management group is a tree that sits above your subscriptions, and it exists so you can apply policy and access control at scale. The root management group is created for you; you build the tree beneath it, with branches like Production, Non-Production, and Sandbox. The tree can go up to six levels deep. A policy you assign at a management group cascades down to every subscription and every resource underneath it.
+
+Next is the subscription. This is the unit of billing and the unit of quota. Spend caps, payment methods, and the Azure resource limits — things like cores per region, or public I-P addresses per subscription — all live at this level. A small organisation might use a single subscription, while a large enterprise commonly carves out one subscription per workload, per environment, or per business unit, in order to isolate both the blast radius of mistakes and the cost.
+
+Then comes the resource group. A resource group is a logical container for resources that share a lifecycle. Deleting a resource group deletes everything inside it — and that is a feature, not a bug, because it makes tearing down an environment trivial. The resource group is also a default scope for access control, and a bucket for metadata through tags. A resource lives in exactly one resource group, and you cannot nest one resource group inside another.
+
+Finally, the resource itself — the actual virtual machine, storage account, key vault, and so on. Every resource has a resource I-D that fully encodes its place in the hierarchy: the subscription, then the resource group, then the provider namespace, then the type, and then the name.
+
+The Amazon comparison is only loose. Amazon has organizations, then organizational units, then accounts, then resources, and there the account is the strong isolation boundary. In Azure the subscription plays a similar role, but resource groups have no Amazon analogue at all — they are a lightweight lifecycle grouping that you will reach for constantly.

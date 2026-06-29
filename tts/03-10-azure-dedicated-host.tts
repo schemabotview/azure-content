@@ -1,0 +1,7 @@
+Azure Dedicated Host.
+
+Most virtual machines land on shared hardware, where you and other tenants split the same physical host. For regulated or licence-sensitive workloads, Azure Dedicated Host instead gives you the entire physical server. You pay for the host by the hour and run any number of machines on it, and you choose which generation of host — for example a D-s version three type one, or an E-s version five type two — and which datacenter zone it sits in.
+
+A dedicated host buys you two things. The first is physical isolation, for compliance regimes such as P-C-I, FedRAMP High, or certain financial regulators that require it. The second is bring-your-own-licence economics for software that is licensed per physical core — Windows Server, SQL Server, and some Oracle products. Saving the per-core licence on every machine that runs on the host can dwarf the cost of renting the host itself.
+
+If neither of those applies, stay on the shared fleet. A dedicated host is meaningfully more expensive per core and harder to scale.

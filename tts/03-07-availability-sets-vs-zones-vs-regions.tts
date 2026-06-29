@@ -1,0 +1,11 @@
+Availability — sets versus zones versus regions.
+
+Azure offers three nested levels of redundancy for virtual machines. They answer different failure questions and they cost different amounts. A single machine sits on one rack with one power supply and has no high availability at all. An availability set spreads across multiple racks within one datacenter, surviving a rack or power-supply failure. Availability zones spread across multiple datacenters within one region, surviving the loss of a whole datacenter. And a multi-region design keeps a copy in a paired or distant region, surviving the loss of a whole region.
+
+Take the availability set first; it is the original primitive. Machines in a set are spread across fault domains — racks with independent power and network — and across update domains, which are groups that Azure patches at different times. The defaults are two to three fault domains and five update domains. The promise is that a planned maintenance event or a single-rack failure takes down at most one update domain or one fault domain. The service-level agreement for machines in an availability set is ninety-nine point nine five percent.
+
+Availability zones are the physically separate datacenters within a region. Spread a virtual-machine scale set across all three zones and the service-level agreement rises to ninety-nine point nine nine percent. Zones are the newer, stronger primitive and the default recommendation for any production workload in a zone-enabled region.
+
+Multi-region is the disaster-recovery tier. You replicate state to a paired or distant region and fail over if the primary region goes down. The cost roughly doubles, and the complexity climbs sharply.
+
+So the rules of thumb are these. Start with availability zones. Use availability sets only in regions without zones, or when zone pricing is prohibitive. Add multi-region only for the tiers where a regional outage is a business-critical event. And note that availability sets and availability zones are mutually exclusive for a given machine — you pick one. Scale sets can span zones, while a classic single machine sits in just one zone, if it is zonal at all.

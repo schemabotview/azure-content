@@ -1,0 +1,9 @@
+Azure Front Door.
+
+Azure Front Door is the global edge — anycast I-P addresses in over a hundred Microsoft points of presence worldwide that terminate T-L-S, run a web application firewall, cache static content, and route each request to your nearest healthy origin.
+
+The model is similar to Application Gateway, but it operates globally rather than regionally. Origins are your actual backends — App Services, Storage, Application Gateways, public I-Ps — grouped into origin groups with a load-balancing configuration. Endpoints are the customer-facing hostnames, either a generated Front Door name or your own domain. Routes match patterns of path and host and forward to an origin group, with optional caching and rules-engine transformations. The web-application-firewall policy uses the same O-WASP core rule sets as Application Gateway, but enforced right at the edge, before requests ever reach your region. Caching is time-to-live-aware at every point of presence, with compression, query-string handling, and vary-by-header support. And on the Premium tier, Private Link integration lets Front Door reach private origins, so the origin itself can have no public I-P at all.
+
+There are two sizes: Standard, with basic content-delivery and web-application-firewall features, and Premium, which adds managed firewall rules, bot protection, and Private Link to origins. Premium is the production default for anything internet-facing.
+
+For comparison: Front Door is roughly CloudFront, Amazon's web application firewall, and Global Accelerator merged into one product. The anycast addresses and the edge topology look like CloudFront, while the rule engine and firewall feel like the Amazon firewall and CloudFront combination wired together for you.

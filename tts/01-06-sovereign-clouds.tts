@@ -1,0 +1,11 @@
+Sovereign clouds.
+
+For workloads bound by regulation, Azure runs fully isolated cloud instances, each with separate fabric, separate identity, and separate compliance certifications.
+
+The first is Azure Government. It serves United States federal, state, and local government, as well as Department of Defense workloads. It is operated by U-S-screened personnel inside physically segregated datacenters.
+
+The second is Azure China. It is operated by a company called twenty-one Vianet, under Chinese law. This is a legally separate cloud, not merely a region, and Microsoft does not run it directly.
+
+There was also an Azure Germany, but it has been retired. You may still bump into legacy references to it in older documentation.
+
+The crucial point is that sovereign clouds are not transparent extensions of public Azure. They have their own portal web addresses, their own service-availability matrices — where some services lag behind or never arrive at all — and their own Entra I-D tenants. Choose a sovereign cloud only when you have a genuine regulatory reason. Otherwise, stay in public Azure.

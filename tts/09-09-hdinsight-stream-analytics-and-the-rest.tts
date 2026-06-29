@@ -1,0 +1,11 @@
+H-D-Insight, Stream Analytics, and the rest.
+
+There are three more analytics services you should recognise but rarely build new onto.
+
+Azure H-D-Insight is managed Hadoop, Spark, Kafka, H-Base, and Storm clusters running on virtual machines. It was the original Azure big-data offering, and it has largely been supplanted by Databricks, Synapse, and Container-Apps-hosted Kafka clones. It is still alive for workloads that need a specific Hortonworks-compatible distribution.
+
+Azure Stream Analytics is fully-managed, real-time S-Q-L over Event Hubs and I-o-T Hub streams. You write S-Q-L with windowing — tumbling, hopping, or sliding windows — join against reference data, and output to Power B-I, Synapse, or Cosmos. It is beautiful for simple stream pipelines without the operational weight of Spark Structured Streaming.
+
+And Microsoft Fabric Real-Time Intelligence is the newer event-streaming surface inside Fabric, built on the K-Q-L engine. It is where new streaming-analytics builds will land going forward.
+
+For comparison: H-D-Insight is like E-M-R, with the same why-am-I-still-running-this energy lately; Stream Analytics is like Kinesis Data Analytics; and Real-Time Intelligence is like M-S-K, OpenSearch, and Glue Streaming combined.

@@ -1,0 +1,7 @@
+Network interface cards and accelerated networking.
+
+Every virtual machine has at least one network interface card attached to a subnet inside a virtual network. Larger sizes allow multiple cards — useful for separating a management plane from a data plane, or for building network virtual appliances.
+
+Accelerated networking is a single toggle that moves the network datapath off the host's C-P-U and onto smart network-card hardware, using a technique called single-root input-output virtualization. The effect on most workloads is dramatic. Throughput jumps from a few gigabits per second to over thirty gigabits per second on supported sizes. Latency drops noticeably. And the host C-P-U stops burning cycles on packet processing.
+
+It is free, it is supported on almost every modern size, and there is essentially no reason not to turn it on. The catch is that many older templates and marketplace images still ship with it switched off by default — so check before you deploy.

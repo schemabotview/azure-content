@@ -1,0 +1,11 @@
+Log Analytics workspaces and K-Q-L.
+
+Log Analytics workspaces are the storage and query engine for logs and traces. A workspace is a regional resource, billed by the gigabyte ingested and the gigabyte retained.
+
+Inside the workspace, data lives in tables with a schema — tables for Azure activity, Azure diagnostics, application requests, application exceptions, heartbeats, custom tables, and so on. You query them with the Kusto Query Language, or K-Q-L — the same language that Sentinel, Defender, and Application Insights all use.
+
+A K-Q-L query reads like a pipeline. You start with a table, filter it to the last hour, keep only the failed requests, summarise a count by result code in five-minute buckets, and render the result as a time chart. The pipe symbol chains operators, and tabular results flow left to right. The grammar is small: where filters rows, project selects columns, extend adds calculated columns, summarize aggregates, join joins tables, and render visualises.
+
+On workspace design, a common pattern is one workspace per environment, or per region per environment, shared across many resource groups. Centralise the security logs into a Sentinel workspace, and keep operational logs in workload-aligned workspaces — sometimes the same, sometimes split for cost and access reasons. Workspace-based Application Insights, the default since twenty twenty, stores its telemetry in a Log Analytics workspace too, so application monitoring and infrastructure logs sit in the same store, and K-Q-L can join across them.
+
+For high-volume logs you do not need to query interactively — verbose audit, network flows — the Basic Logs tier is far cheaper but limits the operators you can run. And for long-term retention beyond a year, the archive tier drops cost further, accepting a rehydrate step before you can query.

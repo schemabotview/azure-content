@@ -1,0 +1,17 @@
+Cost optimization — the concrete checklist.
+
+Right-size your compute: review Advisor's right-sizing recommendations weekly, prefer the newer hardware generations over older ones, and use the A-M-D variants where they are supported.
+
+Commit on the steady-state base with reserved instances or savings plans for predictable load — typically sixty to seventy percent of the fleet.
+
+Use spot capacity for the burst layer: batch jobs, build agents, and stateless workers can take roughly a ninety percent discount in exchange for a thirty-second eviction notice.
+
+Apply Hybrid Benefit for Windows and S-Q-L licensing where you have on-premises Software Assurance.
+
+Manage storage tiers and lifecycle: a Hot-to-Cool-to-Cold-to-Archive lifecycle on blobs, Standard solid-state or hard disk for non-production disks, and Premium solid-state version two over the classic premium tier, to decouple I-O-P-S from disk size.
+
+Scale to zero where it is supported — Container Apps, Functions on Consumption or Flex, and S-Q-L Serverless.
+
+Stop dev-and-test outside hours, with auto-shutdown on machines and paused Synapse dedicated pools.
+
+And govern via tags: every resource carries its environment, cost-center, application, and owner, and Cost Management groups by tag for chargeback.

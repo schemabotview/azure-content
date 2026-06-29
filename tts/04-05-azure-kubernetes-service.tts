@@ -1,0 +1,13 @@
+Azure Kubernetes Service.
+
+Azure Kubernetes Service is managed Kubernetes. Microsoft runs the control plane — the A-P-I server, the scheduler, and etcd — for free, and bills you only for the worker machines. You get an upstream-compatible cluster with Azure-aware integrations: Entra I-D for authentication, Azure C-N-I for networking, Azure Disk and Azure Files for persistent volumes, and Azure Monitor for observability.
+
+Node pools group nodes by machine size and purpose. The system node pool runs cluster-critical pods like Core-D-N-S and the metrics server; at least one is mandatory, and you should use a stable, modest size for it. User node pools run your own workloads, and you can have many — graphics-processing-unit nodes for machine learning, memory-heavy nodes for caches, spot nodes for cheap batch.
+
+There are three networking modes, and the choice is permanent. With kubenet, pods get private addresses from a separate range and are translated through the node's address — that uses address space lightly but limits some features. With Azure C-N-I, pods get addresses directly from the virtual-network subnet, making them first-class network citizens, which is needed for virtual-network-aware security tools — but it eats subnet space fast, so plan a slash-twenty-two or wider. And Azure C-N-I Overlay is the newer hybrid: nodes sit on the virtual network while pods sit on an overlay network, which solves the address-space problem without losing C-N-I features. It is the new default for large clusters.
+
+Two autoscalers run together. The Cluster Autoscaler adds or removes nodes when pods cannot be scheduled, or when nodes sit idle. The Horizontal Pod Autoscaler adds or removes pods based on C-P-U, memory, or custom metrics. And KEDA, the Kubernetes event-driven autoscaler, extends the pod autoscaler to scale on external signals — Service Bus queue depth, Event Hubs lag, Kafka offset, even a cron schedule. KEDA is built into the service and is what enables scale-to-zero patterns.
+
+Ingress comes from add-ons: the managed application-routing add-on, which uses engine-X under the hood, or the Application Gateway Ingress Controller if you want a layer-seven web application firewall in front. Both work; the gateway controller offloads the data plane to a managed Azure resource.
+
+Be aware that Kubernetes pulls in real operational weight — version upgrades every few months, certificate rotation, node operating-system patching, and binding Entra I-D to Kubernetes' own access control. Reach for it when you genuinely need its flexibility, and default to Container Apps when you do not.

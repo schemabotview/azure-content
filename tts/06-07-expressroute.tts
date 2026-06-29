@@ -1,0 +1,9 @@
+ExpressRoute.
+
+ExpressRoute is a private, dedicated layer-two or layer-three link between your on-premises network and Azure that bypasses the public internet entirely. You buy a circuit — with a chosen bandwidth, anywhere from two hundred megabits up to a hundred gigabits per second — from a Microsoft connectivity partner, which is most large telcos and major colocation providers. The circuit terminates at an ExpressRoute peering location, an Azure edge point of presence.
+
+There are two peering types over the circuit. Private peering connects you to your virtual networks through an ExpressRoute gateway — that is the classic use. Microsoft peering connects you to Microsoft 365, Dynamics 365, and Azure platform public endpoints over the private link, though it is rarely used now that Private Link exists.
+
+Three features are worth knowing. Global Reach connects two ExpressRoute circuits in different regions, so your on-premises sites can talk to each other over Microsoft's backbone — cheaper and faster than running an M-P-L-S between them. FastPath bypasses the ExpressRoute gateway for data-plane traffic, shaving a few milliseconds of latency, and it is worth turning on for high-throughput workloads. And ExpressRoute Direct is port-level connectivity with no carrier in the middle, for organisations that already have a presence in an Azure peering colocation and want ten or a hundred gigabits without a partner.
+
+Reach for ExpressRoute when you need deterministic latency, high bandwidth, or compliance constraints that forbid traversing the public internet. The cost reflects that — the circuit, plus port fees, plus the gateway. Most enterprises run both ExpressRoute as primary and a site-to-site V-P-N as backup, for resilience.

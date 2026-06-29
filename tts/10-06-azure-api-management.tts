@@ -1,0 +1,11 @@
+Azure A-P-I Management.
+
+A-P-I Management is the A-P-I gateway: a managed front-door for your H-T-T-P A-P-Is that handles authentication, rate limiting, transformation, caching, mocking, and developer-portal exposure.
+
+There are three customer-facing concepts. A-P-Is are the operations you import — from OpenAPI, W-S-D-L, an App Service, a Function App, a Logic App, g-R-P-C, or GraphQL. Products are bundles of A-P-Is you subscribe consumers to; each subscription gets its own key, and products carry per-product rate limits. And policies are X-M-L snippets that run on every request — validate a J-W-T token, rewrite the U-R-L, add C-O-R-S headers, cache for sixty seconds, mock the response when the backend is down, or return a different service tier to different products. That policy language is A-P-I Management's superpower.
+
+There are three shapes of size. Consumption is serverless, billed per call, with no virtual network and limited features — good for hobby A-P-Is. The Developer, Basic, Standard, and Premium provisioned tiers scale up, with Premium adding virtual network, multi-region deployment, a self-hosted gateway, and zone redundancy. And the newer Standard version two and Premium version two offer better cost-to-feature ratios, with virtual-network support arriving in Standard version two — prefer the version-two sizes for new deployments.
+
+The self-hosted gateway is a container you run in your own data center, or in another cloud, that registers back to your A-P-I Management instance — useful for hybrid scenarios where the backend is on-premises and you do not want traffic crossing the public internet and back. And the developer portal is an auto-generated, customisable site that publishes your A-P-Is, lets consumers sign up, and gives them a subscription key — for external A-P-I products, it removes weeks of build-a-portal work.
+
+For comparison: A-P-I Management is like Amazon's A-P-I Gateway, plus parts of Cognito for subscription keys, plus a developer portal that Amazon does not really provide.

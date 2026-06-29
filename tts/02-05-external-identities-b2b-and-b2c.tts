@@ -1,0 +1,9 @@
+External identities — business-to-business and business-to-consumer.
+
+There are two distinct products here, and they are easy to confuse.
+
+The first is Entra External I-D for business-to-business collaboration. It invites users from other organisations into your tenant as guests. They keep their home identity — say, bob at partner dot com — and they authenticate through their own tenant; your tenant simply grants them access to specific resources. Use this for contractors, vendors, and partners. Cross-tenant access settings control which tenants are allowed to guest into yours, and what they can do once they arrive.
+
+The second is Entra External I-D for customers, which is the rebrand of what used to be Azure Active Directory B2C. This one is for your own application's end users. Customers sign up directly to a customer-facing tenant that you brand and customise, and you write user flows for sign-up, sign-in, password reset, and social login through providers like Google, Facebook, and Apple. This is what powers consumer-facing apps where you do not want to use the corporate directory.
+
+For comparison: business-to-business is roughly Amazon's Identity Center external accounts, while customer business-to-consumer is roughly Cognito user pools. The dividing line is who owns the user account — business-to-business leaves it with the partner, while business-to-consumer creates it in a customer-facing directory that you control.

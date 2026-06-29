@@ -1,0 +1,13 @@
+Choosing a region.
+
+When you spin up your very first resource, one of the first prompts is which region to deploy into — and that choice is harder to undo than it looks. Four factors drive it.
+
+The first is latency to your users. Pick the region geographically closest to where most of your traffic originates. When it is a close call between two regions, speed-test probes can settle it.
+
+The second is data residency and compliance. If regulation pins your data to a particular country, the geography you choose has to satisfy that requirement — and in some cases that pushes you into a sovereign cloud.
+
+The third is service and S-K-U availability. Not every region offers every service, or every size and tier within a service. Newer options — the latest virtual machine family, Premium solid-state disk version two, Cosmos D-B multi-region writes — light up unevenly across regions. Always confirm against the Products available by region page before you commit.
+
+The fourth is price. Regions are not priced identically. The same virtual machine is cheaper in Central India than in West U-S. If latency and compliance do not force your hand, price can tilt the decision.
+
+And once you commit, remember that migrating regions later is anything but trivial for stateful workloads. Storage, databases, and identity flows are all pinned to a region in subtle ways. So treat that first region pick as a multi-year decision, not a throwaway default.

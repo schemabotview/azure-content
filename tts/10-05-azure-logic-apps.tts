@@ -1,0 +1,11 @@
+Azure Logic Apps.
+
+Logic Apps is the no-code workflow runner — drag-and-drop triggers and actions wired together through a graphical designer, with hundreds of pre-built connectors to Microsoft and software-as-a-service systems like S-A-P, Salesforce, Office 365, Twilio, S-Q-L, and Outlook.
+
+There are two hosting models. Consumption is multi-tenant, billed per action, with no infrastructure to manage, and cold starts in seconds. Standard is single-tenant, runs on App Service plans — including inside your virtual network — supports local development in V-S Code, and runs multiple workflows per app; it is the production default for anything serious.
+
+What Logic Apps does well: business-to-business integration over E-D-I, A-S-2, and X-twelve through an integration account; software-to-software orchestration; and workflows like, when an email arrives with a P-D-F attachment, run O-C-R on it, validate it, and log it to SharePoint — the kind of thing that would otherwise be a small developer project.
+
+What it does not do well is high-throughput, low-latency message processing — that is Functions, Service Bus, and Event Hubs territory. Logic Apps is for the integration glue between systems, not the data plane.
+
+For comparison: Logic Apps is like Step Functions, EventBridge Pipes, and AppFlow combined, but with a much richer connector library and a graphical designer.

@@ -1,0 +1,9 @@
+Virtual network peering.
+
+Peering connects two virtual networks at the fabric layer. Traffic between peered networks flows over the Azure backbone — low latency, high throughput, with no V-P-N or gateway hop in the way.
+
+There are two flavours. Regional peering joins two networks in the same region. Global peering joins networks in different regions, on the same model but at a slightly higher per-gigabyte cost.
+
+Three properties to remember. First, peering is non-transitive: if A peers with B, and B peers with C, then A cannot reach C through B — unless you turn on gateway transit, where B's gateway or firewall is used as a hop, or you build an explicit hub-and-spoke topology. Second, peering connections are directional: you must create the peering on both networks, even though each refers to the other. Third, peering requires non-overlapping address spaces — and that is the address-planning constraint that bites organisations who did not plan early.
+
+Hub-and-spoke is the standard enterprise topology. A central hub network holds the firewall, the V-P-N or ExpressRoute gateway, and the D-N-S resolvers; each workload network is a spoke peered to that hub. Gateway transit lets the spokes reach on-premises through the hub's gateway, so each spoke does not need its own. The Cloud Adoption Framework landing zones deploy exactly this shape automatically.

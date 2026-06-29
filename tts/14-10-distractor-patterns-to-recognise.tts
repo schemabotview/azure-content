@@ -1,0 +1,23 @@
+Distractor patterns to recognise.
+
+A few traps recur across the exams.
+
+Basic sizes in production answers — Basic Load Balancer, Basic public address, Basic Cosmos — are mostly there to be eliminated.
+
+A shared key when a managed identity is available: when a question mentions least-privileged and offers both a connection string and a managed identity, always choose the managed identity.
+
+Access policy versus role-based access control on Key Vault: modern answers use role-based access control.
+
+Service endpoint versus private endpoint: modern answers use the private endpoint.
+
+A network security group versus Azure Firewall: security groups handle subnet-level filtering by five-tuple, while the firewall handles centralised layer-three-to-seven filtering with fully-qualified-domain-name rules — pick the layer the scenario describes.
+
+Availability set versus availability zone versus region: survive a datacenter failure points to zones; survive a rack failure in a region without zones points to an availability set; survive a region failure points to multi-region.
+
+Service Bus versus Event Grid versus Event Hubs: a work queue is Service Bus, an event notification is Event Grid, and a high-volume stream is Event Hubs.
+
+Blueprints, in twenty twenty-six, are deprecated — the modern answer is Deployment Stacks plus policy.
+
+And Azure Active Directory versus Entra I-D are the same product; the name simply changed, and Microsoft is updating the exam wording.
+
+The rule: when a question offers a tempting old-school answer alongside a newer managed primitive, the newer one is almost always correct on current exams.

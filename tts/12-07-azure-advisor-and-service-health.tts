@@ -1,0 +1,11 @@
+Azure Advisor and Service Health.
+
+Two free services each earn a mention.
+
+Azure Advisor analyses your subscription configuration and emits recommendations across five categories: reliability, security, performance, cost, and operational excellence. It will say things like, right-size or shut down underutilised machines; enable soft delete on this Key Vault; or switch this S-Q-L database to a Hyperscale tier for lower cost. Review it weekly — the cost recommendations alone often pay for the time.
+
+Azure Service Health is Microsoft's status view, personalised to your subscriptions and regions. It has three tabs. Service issues are ongoing incidents that affect your resources. Planned maintenance lists upcoming patches and reboots, and you can configure alerts on it. And health advisories are non-incident notices, like deprecations and certificate updates.
+
+Wire Service Health alerts into the same action groups as your metric alerts, so the on-call team learns about Azure-side issues without having to check the portal.
+
+For comparison: Advisor is like Trusted Advisor, and Service Health is like the Amazon Health Dashboard.

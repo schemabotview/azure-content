@@ -1,0 +1,11 @@
+Management groups, Blueprints, and tags.
+
+Management groups, which we introduced earlier, are the lever for applying policy and access control consistently across many subscriptions. The shape most enterprises converge on follows Microsoft's Cloud Adoption Framework landing zones.
+
+Picture a tree. At the top is the root management group. Beneath it sits a Platform branch, holding the shared services — networking, identity, and monitoring — split into Connectivity, Identity, and Management subscriptions. Alongside it sits a Landing Zones branch, holding the actual workload subscriptions, organised by stage into Production and Non-production, each of which is further split into an Online subscription and a Corp subscription. Then there is a Sandbox branch with looser policy and capped spend, and a Decommissioned branch that is read-only and scheduled for deletion.
+
+Policies attach high in this tree. A deny-public-I-P policy lives at the Landing Zones management group and inherits down to every workload subscription beneath it. Sandbox gets its own, laxer policy set, and Decommissioned gets a deny-all-writes.
+
+Azure Blueprints was the original packaged-environment tool — bundles of role assignments, policy assignments, and templates applied as a single unit. But Blueprints was deprecated in July twenty twenty-six, in favour of Azure Deployment Stacks together with Template Specs. Do not start new work on Blueprints; existing customers should migrate.
+
+Tags are key-value pairs you attach to resources and resource groups. They are the dimension that cost reporting, billing exports, and most automation scripts pivot on. A common scheme tags every resource with its environment, owner, cost-center, application, and data-classification. Use a policy with the Modify effect to enforce the required tags, because relying on engineers to remember them by hand is how roughly thirty percent of cloud spend ends up sitting in an untagged bucket.

@@ -1,0 +1,13 @@
+Pricing models.
+
+The list price you see in the calculator is the pay-as-you-go rate. Almost nobody pays it for steady-state workloads, because there are at least four ways to cut it.
+
+Reserved instances let you commit to a specific virtual-machine size in a specific region for one or three years, for up to about seventy-two percent off the pay-as-you-go price. You can pay upfront or monthly. They are best for predictable production workloads pinned to a known size.
+
+An Azure Savings Plan for compute instead commits you to an hourly dollar spend on compute, again for one or three years, for up to about sixty-five percent off. It is more flexible than a reservation because the discount applies automatically across virtual-machine families and regions. It is best when you do not want to bet on one specific size.
+
+Spot virtual machines let you bid for Azure's unused capacity, for up to about ninety percent off — but Azure can evict the machine with just thirty seconds' notice when it needs the capacity back. They are perfect for batch jobs, build agents, and stateless scale-out workers that can be restarted. You set a maximum price, or negative one to accept up to the on-demand cap, and you choose an eviction policy of either deallocate or delete.
+
+Finally, Azure Hybrid Benefit lets you bring your existing Windows Server or SQL Server licences, with Software Assurance, to Azure virtual machines, for up to about forty percent off Windows machines — and it stacks on top of reservations and savings plans. It is the single biggest line-item saving for enterprises migrating Windows workloads.
+
+Combined, a production fleet often pays more than eighty percent off list: reservations or savings plans for the steady-state base, Hybrid Benefit layered on top, and spot for the bursty layer.

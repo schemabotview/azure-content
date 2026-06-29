@@ -1,0 +1,11 @@
+Azure S-Q-L Database — the cloud-native platform-as-a-service.
+
+Azure S-Q-L Database runs a single logical database on a multi-tenant S-Q-L Server fleet that Microsoft fully manages. You write T-S-Q-L, and Microsoft handles the backups, the patching, high availability, and zone redundancy.
+
+There are two purchase models, and you can switch between them later. The virtual-core model gives you explicit C-P-U, memory, input-output, and storage knobs, mapping to hardware shapes, and it supports Azure Hybrid Benefit and reserved-capacity discounts — a cleaner mental model. The database-transaction-unit model bundles C-P-U, input-output, and memory into one opaque number; it is simpler and older, but Microsoft is steering everyone toward virtual cores.
+
+Within the virtual-core model there are three service tiers. General Purpose separates compute and storage at standard latency — that is the default. Business Critical uses local solid-state disk with Always-On availability-group replicas inside the service-level agreement, for the lowest latency, suiting transaction processing that cannot wait on remote storage. And Hyperscale uses a log-streaming architecture that scales storage to a hundred terabytes, supports many readable replicas, and restores near-instantly from snapshots — the right choice when you outgrow normal S-Q-L or need fast point-in-time restore on huge databases.
+
+Serverless is a billing flag on the General Purpose tier: it auto-pauses when idle and autoscales compute between a minimum and maximum number of virtual cores. You pay per virtual-core-second when active, and pay nothing but storage during a pause — good for dev-and-test, intermittent apps, and per-tenant databases that do not always run.
+
+And elastic pools group many databases into a shared resource budget. When one database is busy it uses the headroom the others are not using — you pay one pool bill and get many databases. That fits software-as-a-service apps where each customer has a database but no single customer is hot all the time.

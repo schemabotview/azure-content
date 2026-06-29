@@ -1,0 +1,9 @@
+Built-in roles and custom roles.
+
+Azure ships with several hundred built-in roles. Four of them you will see every day.
+
+Owner grants full access, including the right to delegate — that is, to hand out roles to others. Reserve it for break-glass situations. Contributor grants full access except the ability to delegate roles; it is the day-to-day, I-can-build-things role. Reader lets you view everything in the scope but change nothing; it is safe for auditors, finance, and dashboards. And User Access Administrator manages role assignments but not the underlying resources — it lets you delegate the delegation right without handing someone full Owner.
+
+Beyond those four, most roles are service-scoped — roles like Storage Blob Data Contributor, Key Vault Secrets User, Acr-Pull, and Cosmos D-B Account Reader. These grant data-plane access — for example, actually reading the contents of a blob — which is separate from the management-plane access that lets you reconfigure the storage account itself. Mixing the two up is a common pitfall: a Storage Account Contributor cannot read blobs unless they are also granted one of the Storage Blob Data roles.
+
+When no built-in role fits cleanly, you write a custom role. Its definition is jason: a name, a list of allowed actions on the control plane, data-actions on the data plane, not-actions to subtract from the allowed actions, and an assignable-scopes list that limits where the role can be used. Custom roles are tenant-wide objects, but they are only assignable inside the scopes you list. Keep the count low — every custom role is one more thing to audit, and one more thing to update whenever Azure adds a new resource provider.

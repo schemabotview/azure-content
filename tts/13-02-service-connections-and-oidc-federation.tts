@@ -1,0 +1,9 @@
+Service connections and OpenID Connect federation.
+
+However you run the pipeline, the hard problem is the same: how does the runner authenticate to Azure to deploy? The wrong answer — and the legacy default — is a client secret on an Entra I-D app registration, stored in the pipeline as a secret variable. Secrets leak, they rotate poorly, and they live longer than they should.
+
+The right answer is federated credentials, using OpenID Connect. On the Entra I-D app registration, you add a federated credential that trusts a specific GitHub repository and branch, or a specific Azure DevOps service connection. At pipeline run time, the runner gets a short-lived OpenID Connect token signed by GitHub or Azure DevOps. It then exchanges that token for an Entra I-D access token through workload identity federation. No secrets are stored anywhere.
+
+In GitHub Actions, the Azure login action — given a client I-D, a tenant I-D, a subscription I-D, and the permission to write an I-D token — does this end to end. In Azure DevOps, you configure a service connection of type workload-identity-federation, rather than the manual service-principal type.
+
+Combine OpenID Connect federation with a least-privilege role assignment on the target scope — Contributor on one resource group, not Owner on the whole subscription — and you have a deployment identity that is short-lived, scoped, and auditable. This is the modern best practice; treat anything else as legacy.

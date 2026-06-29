@@ -1,0 +1,9 @@
+Container Instances — the quickest container.
+
+Azure Container Instances runs a single container, or a small group, on demand. There is no cluster, no orchestrator, and no node management — you give it an image and a C-P-U and memory size, and it runs. Billing is per second.
+
+What it is for: burst capacity for an Azure Kubernetes Service cluster through the virtual-node integration, where the cluster schedules pods onto Container Instances when it is full; short-lived batch jobs that do not need a scheduler; build agents spawned by a pipeline that vanish after the job; and quick command-line demos where Kubernetes would be overkill.
+
+What it is not: it is not a long-running web app, because there is no autoscale, no load balancer, and no zero-downtime deploy. And it is not a microservices platform, because there is no service discovery and no orchestration.
+
+For comparison: Container Instances is roughly Amazon's Fargate run through RunTask, but without the E-C-S cluster wrapper. If you want a fuller managed-container platform, Container Apps is next.

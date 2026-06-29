@@ -1,0 +1,9 @@
+Managed disks, from the storage angle.
+
+We covered disks earlier from a virtual-machine-sizing perspective. From the storage angle, two operational features matter.
+
+Snapshots are incremental, crash-consistent, point-in-time copies stored as standard storage. A snapshot of an unchanged disk is essentially free, because only the delta is stored. That makes snapshots the right backup primitive for a machine that is too small to justify full Azure Backup.
+
+Shared disks let the same managed disk attach to several machines at once, by setting the sharing option and allowing more than one share. They are required for clustered systems like SQL Server Failover Cluster Instances and Linux Pacemaker, and they are available on Premium solid-state, Premium solid-state version two, and Ultra disks.
+
+Disk-level encryption inherits the same Microsoft-managed versus customer-managed key choice as the storage account, with one bonus: encryption-at-host, which encrypts the host's local cache and the operating-system disk before the data ever reaches the storage layer. Turn it on for high-compliance workloads.

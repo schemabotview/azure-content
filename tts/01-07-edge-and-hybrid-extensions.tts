@@ -1,0 +1,15 @@
+Edge and hybrid extensions.
+
+Beyond the main regions, Microsoft pushes compute closer to users, devices, and on-premises datacenters through a family of edge and hybrid offerings. You will rarely deploy these unless you have a specific reason, but you should recognise the names.
+
+Azure Edge Zones are small footprints placed in metro areas, some of them hosted inside carrier networks, to deliver latency under ten milliseconds to nearby users. They are the analogue of Amazon's Local Zones and Wavelength.
+
+Azure Stack Hub is a full, Azure-consistent cloud that you run inside your own datacenter, for disconnected or sovereign scenarios.
+
+Azure Stack H-C-I is hyperconverged infrastructure for running hybrid virtual machine and Azure Kubernetes Service workloads on-premises.
+
+Azure Stack Edge is an appliance you place at a site for local inference and data preprocessing, before forwarding the results up to the cloud.
+
+And then there is Azure Arc, which runs in the reverse direction. Instead of extending Azure outward, Arc reaches inward: it brings your on-premises servers, your Kubernetes clusters, and your SQL instances under Azure Resource Manager's control plane, so you can govern them with the very same access control, policy, and monitoring you use for native Azure resources.
+
+Arc is the strategically important one. Anything that is Arc-enabled shows up in your subscription, gets tagged, gets policy-enforced, and gets billed through your Enterprise Agreement. It is how Microsoft pitches a coherent hybrid story — one that Amazon's Outposts approaches only from the hardware side.

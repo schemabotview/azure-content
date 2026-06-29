@@ -1,0 +1,11 @@
+Encryption.
+
+All Azure Storage is encrypted at rest by default, using platform-managed A-E-S two-fifty-six keys. The only choice you make is who manages those keys.
+
+With Microsoft-managed keys, the default, Microsoft generates and rotates the keys and you never see them.
+
+With customer-managed keys, the keys live in your own Key Vault, or in a managed hardware security module. The storage account uses your key to wrap an internal data-encryption key. Revoke your key and the data becomes cryptographically inaccessible — which is a useful compliance lever, but also a dangerous foot-gun if you accidentally delete the key.
+
+With customer-provided keys, the caller supplies a key on every single request. This is niche, used mostly by storage gateways.
+
+As for encryption in transit, it becomes H-T-T-P-S-only the moment you flip the secure-transfer-required flag at the account level — and that should always be on for production accounts.

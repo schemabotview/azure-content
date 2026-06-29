@@ -1,0 +1,9 @@
+V-P-N Gateway.
+
+A V-P-N gateway lets a virtual network speak I-P-sec to on-premises, or to remote users.
+
+There are two flavours. Site-to-site builds an I-P-sec tunnel between Azure and an on-premises V-P-N device; its bandwidth and reliability are tied to the gateway size — there are sizes one through five, with availability-zone-redundant variants — and it is used for hybrid networking without an ExpressRoute circuit. Point-to-site connects individual user devices through OpenVPN or I-K-E version two, with authentication by certificate, RADIUS, or Entra I-D — that is the work-from-home story.
+
+Active-active mode runs two gateway instances at once, with two public I-P addresses and two tunnels, both forwarding traffic; pair it with a redundant on-premises device for higher availability. And zone-redundant sizes spread the gateway across availability zones.
+
+The throughput ceilings are real. The smallest gateway size does roughly six hundred and fifty megabits per second aggregate, while the largest does ten gigabits per second. If you need more than that, or sub-millisecond latency to on-premises, you have outgrown the V-P-N — and that is the ExpressRoute conversation.

@@ -1,0 +1,13 @@
+App registrations, service principals, and managed identities.
+
+When it is code, rather than a human, that needs to call Azure — a deployment pipeline applying templates, a function reading a secret, a daemon writing to storage — that code still needs an identity. Entra I-D gives you three options, listed here in order of preference.
+
+An app registration is the definition of an application: its name, the A-P-Is it is allowed to call, and the credentials it can use. It lives in Entra I-D. Think of it as the class, in programming terms.
+
+A service principal is the instance of that app inside a particular tenant — the actual identity that role assignments bind to. Think of it as the object. One app registration can have service principals in multiple tenants; that is what a multi-tenant app is.
+
+A managed identity is Azure's fully managed workload identity. Microsoft creates the underlying service principal for you, rotates its credentials automatically, and ties its lifecycle to the resource. There are two flavours. A system-assigned identity is created together with the resource and dies with it — a strict one-to-one relationship. A user-assigned identity is a standalone resource you can attach to many resources, and it outlives any one of them.
+
+Always prefer managed identities when both sides of the call are inside Azure. They eliminate the entire credential-storage problem — there are no secrets to stash in Key Vault, no rotation jobs to run, and no leaked client secrets ending up in your pipeline logs. Fall back to a service principal with a federated credential, which is called workload identity federation, when you are calling Azure from GitHub Actions, GitLab, or another OpenID-Connect-aware system. And fall back to a plain client secret only when nothing else will work.
+
+For comparison: an app registration plus a service principal is roughly Amazon's I-A-M application plus a role; a managed identity is roughly an I-A-M role attached to an E-C-2 instance through an instance profile; and workload identity federation is roughly an I-A-M role assumed through OpenID Connect.

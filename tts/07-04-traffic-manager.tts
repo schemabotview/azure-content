@@ -1,0 +1,9 @@
+Traffic Manager.
+
+Traffic Manager is D-N-S-based global routing. It does not carry your traffic; instead it resolves your hostname to one of several endpoint addresses based on a routing method, and the client then connects directly to whichever address it received.
+
+There are several routing methods. Priority prefers a primary endpoint and fails over to a secondary if the primary is unhealthy — classic active-passive. Weighted distributes by weight, say sixty to forty. Performance returns the endpoint with the lowest network latency to the resolver. Geographic returns an endpoint based on the resolver's country or region. Multi-value returns up to some number of healthy endpoints at once. And subnet matches the resolver's subnet to a configured endpoint.
+
+Because Traffic Manager works at the D-N-S layer, its failover speed is bounded by the time-to-live — typically sixty seconds before clients even learn about a swap. That is slow compared to Front Door's anycast-driven, near-instant rerouting. So Traffic Manager is the right choice for non-H-T-T-P workloads — anything beyond H-T-T-P and H-T-T-P-S — or for endpoints that are not Azure-resident, since you can point it at Amazon or on-premises addresses.
+
+For comparison: Traffic Manager is like Amazon's Route fifty-three routing policies. The mental model is the same — D-N-S as the routing primitive.

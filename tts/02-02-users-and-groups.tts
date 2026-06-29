@@ -1,0 +1,13 @@
+Users and groups.
+
+Inside a tenant, three principal types matter most.
+
+The first is users — these are humans. Each user has a user principal name, something like alice at contoso dot com. A user can be cloud-only, created directly in Entra, or synced down from on-premises Active Directory.
+
+The second is groups — collections of users, or of other principals. There are two flavours. Security groups are for granting access, and Microsoft 365 groups are for collaboration, bundling a mailbox, Teams, and SharePoint. For governance, the ones you care about are security groups.
+
+The third is service principals — non-human identities that represent applications. We cover those next.
+
+Groups can be assigned, where you add members by hand, or dynamic, where membership is computed from a rule — for instance, every user whose department equals Finance. Dynamic groups eliminate hand-curation, but they require an Entra I-D P-one licence.
+
+For access control at scale, the pattern is always the same: assign roles to groups, never to individual users — even if a group has just one member today. When responsibilities shift, you change one group's membership rather than hunting down dozens of role assignments scattered across resource groups. A six-month-old subscription where every assignment is per-user is the surest sign of a directory that nobody is steering.

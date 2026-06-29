@@ -1,0 +1,13 @@
+Microsoft Defender for Cloud.
+
+Defender for Cloud is really two products in one wrapper.
+
+The first is cloud security posture management — a free baseline that continuously assesses your Azure resources against the Microsoft Cloud Security Benchmark and produces a secure score. The findings are concrete — this machine has no endpoint protection, this storage account allows public blob access — each with remediation steps. The free tier covers Azure, and the paid Defender posture-management extends to Amazon, G-C-P, and on-premises through Azure Arc.
+
+The second is the workload-protection plans — pay-per-resource agents that detect threats at runtime. Defender for Servers brings endpoint detection and response through Microsoft Defender for Endpoint, file-integrity monitoring, and just-in-time machine access. Defender for Containers does image scanning in the registry, runtime detection on Kubernetes, and admission policies. Defender for Storage does malware scanning on blob upload and anomalous-access detection. Defender for S-Q-L does vulnerability assessment and anomalous-query detection. And there are more — Defender for Key Vault, for App Service, for Cosmos D-B, and others.
+
+The regulatory-compliance dashboard maps your resources against standards like I-S-O twenty-seven-oh-oh-one, P-C-I D-S-S, NIST eight-hundred dash fifty-three, and HIPAA HITRUST — useful when an auditor asks where you stand.
+
+Defender for Cloud is where security finds out what is wrong; Sentinel is where security responds. The two integrate, with Defender alerts flowing into Sentinel as incidents.
+
+For comparison: Defender for Cloud is like Amazon's Security Hub, GuardDuty, Inspector, Macie, and Trusted Advisor combined into one console.

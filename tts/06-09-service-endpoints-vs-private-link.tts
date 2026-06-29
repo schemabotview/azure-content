@@ -1,0 +1,11 @@
+Service endpoints versus Private Link.
+
+There are two ways to reach an Azure platform service — Storage, S-Q-L, Key Vault, Cosmos — from a virtual network without traversing the public internet. And the older one is a trap.
+
+Service endpoints extend the virtual network's identity to the platform service. You enable the endpoint on a subnet, then add that subnet's identity to the platform service's firewall allow-list. The traffic still goes to the public endpoint of the service — the address is public — but the source is now recognised as coming from your network. It is cheap and simple, but the platform service is still publicly reachable from anywhere else.
+
+Private Link, using private endpoints, instead gives the platform service a private I-P address inside your own virtual network. You connect to its private-link hostname, which resolves to that private address, and you can disable the public endpoint entirely — so the service becomes genuinely private. This is the modern recommendation for any sensitive workload, and the model Microsoft is steering everyone toward.
+
+The D-N-S detail to know: private endpoints need a private D-N-S zone, so that clients in the virtual network resolve the name to the private address. Auto-integration with Azure Private D-N-S handles this if you let it — and manual D-N-S deployments are where most private-endpoint outages come from.
+
+For comparison: service endpoints are like Amazon's V-P-C gateway endpoints, and Private Link is like Amazon's PrivateLink — the model is virtually identical.

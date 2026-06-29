@@ -1,0 +1,11 @@
+Microsoft Entra I-D.
+
+Entra I-D — which was renamed from Azure Active Directory back in twenty twenty-three, but is still the very same service — is Microsoft's cloud identity provider. It holds your users, your groups, your applications, your devices, and the policies that govern how all of them sign in. Every Azure subscription is anchored to exactly one Entra I-D tenant, and every authentication into Azure passes through it.
+
+There are two things to get straight up front.
+
+The first is that Entra I-D is not simply a cloud version of on-premises Active Directory. They share a heritage and a name, but the protocols differ. On-premises Active Directory speaks Kerberos and L-DAP, whereas Entra I-D speaks oh-auth two point zero, OpenID Connect, and S-A-M-L. You cannot point a Windows domain-joined server at Entra I-D for legacy authentication — that is precisely what a separate service called Entra Domain Services was built for.
+
+The second is that the tenant, not the subscription, is the identity boundary. A single tenant can hold many subscriptions; an organisation might run one tenant for the company and another for a regulated subsidiary. Users in tenant A cannot directly access resources in tenant B without an explicit guest invitation.
+
+The Amazon comparison is loose. Their I-A-M is per-account, whereas Entra I-D is per-organisation and spans every subscription underneath it. Amazon's Identity Center, formerly called single sign-on, is closer to Entra I-D's enterprise role — but Entra is the older, deeper product. It also powers Microsoft 365, Dynamics 365, and thousands of third-party software-as-a-service applications.

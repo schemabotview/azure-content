@@ -1,0 +1,13 @@
+Routes — system, user-defined, and border gateway protocol.
+
+Every subnet has a routing table, and there are three sources of routes, in increasing priority.
+
+System routes are created automatically by Azure for the virtual network, for peered networks, for gateways, and for the default route to the internet.
+
+User-defined routes are ones you write. You build a route table, associate it with a subnet, and override the system routes. The most common pattern is to send the default route — zero dot zero dot zero dot zero slash zero — to a next hop of Azure Firewall, forcing all outbound traffic through the firewall.
+
+Border-gateway-protocol routes are learned dynamically from a V-P-N gateway or from ExpressRoute. They advertise your on-premises networks into Azure, and Azure's networks back out to on-premises.
+
+Routing in Azure works by longest-prefix match first, and then by route-source priority, where user-defined beats border-gateway-protocol, which beats system. A common bug: when you turn on forced tunneling with a user-defined route pointing at a firewall, you also need a route back for the response packets. Without it, the firewall sees an asymmetric flow and drops it.
+
+The effective-routes view on a network card is your friend — open it whenever a packet is not going where you expected.

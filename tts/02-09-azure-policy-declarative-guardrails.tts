@@ -1,0 +1,13 @@
+Azure Policy — declarative guardrails.
+
+Role-based access control governs who can act. Azure Policy governs what those actions are allowed to produce. The two compose neatly: access control lets a Contributor create virtual machines, while policy ensures the only virtual machines they can create are in approved regions, carry a cost-centre tag, and use managed disks.
+
+A policy definition is jason with three parts. Parameters are values you fill in at assignment time, such as the list of allowed regions. The policy rule is an if-condition over resource properties, paired with an effect. And the metadata holds the name, description, and category.
+
+Built-in definitions cover most common needs — things like allowed locations, allowed virtual-machine sizes, require a particular tag and its value, and storage accounts should disable public access. You write custom definitions only when business rules demand it.
+
+A definition does nothing until it is assigned to a scope — a management group, a subscription, or a resource group. At that point the rule begins evaluating against every resource at and below that scope.
+
+Initiatives, also called policy sets, bundle related definitions into a single assignment. Microsoft ships large initiatives mapped to recognised standards: the Microsoft Cloud Security Benchmark, I-S-O twenty-seven-oh-oh-one, NIST eight-hundred dash fifty-three, and P-C-I D-S-S. Assigning the I-S-O initiative at the root management group means hundreds of individual definitions start evaluating at once, and the compliance dashboard rolls them all up into a single score.
+
+For comparison: Azure Policy is roughly Amazon's Config rules and Service Control Policies merged into one product. Both hard prevention, in the style of a Service Control Policy that denies, and audit-style checks, in the style of Config, live in the same engine.

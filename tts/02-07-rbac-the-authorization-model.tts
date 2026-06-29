@@ -1,0 +1,13 @@
+Role-based access control — the authorization model.
+
+Role-based access control is how Azure decides what an authenticated principal is allowed to do. The model is a triple of three things.
+
+The security principal is who is asking — a user, a group, a service principal, or a managed identity. The role definition is what set of actions are allowed — a list of permissions like read a virtual machine, or write to a resource. And the scope is where those actions are allowed.
+
+A role assignment binds a principal and a role to a scope. Scope follows the resource hierarchy you already know: from management group, the broadest, down to subscription, then resource group, then the individual resource, the narrowest.
+
+An assignment made at a parent scope inherits downward. Assign the Reader role at the subscription, and that principal can read every resource group and every resource inside it — unless an explicit Deny assignment cuts it off. Deny assignments are rare; they are created by managed services like Blueprints and Managed Apps, not directly by you.
+
+Two assignments to the same principal stack additively. Reader on the subscription plus Contributor on one resource group means Contributor on that one group and Reader everywhere else. Azure has no general deny-overrides-allow rule beyond that rare Deny assignment — your effective permission is simply the union of all your role grants.
+
+For comparison: Azure's role-based access control is roughly Amazon's I-A-M policies attached to roles and users. The difference in shape is that Amazon's policies are jason documents authored per principal, whereas Azure's roles are reusable definitions you bind to principals at scopes. Azure leans toward roles as nouns; Amazon leans toward policies as documents.

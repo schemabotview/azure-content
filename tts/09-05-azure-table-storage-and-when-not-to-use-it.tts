@@ -1,0 +1,5 @@
+Azure Table Storage — and when not to use it.
+
+Azure Table Storage is the original Azure no-S-Q-L — a flat key-value store living inside a storage account. It uses a two-part key, a partition key plus a row key, with no schema, no secondary indexes, and no joins.
+
+Table Storage is cheap and durable. It is also feature-anaemic compared to anything modern. So the current advice is to pick the Cosmos D-B Table A-P-I instead for any new workload: same wire protocol, same code, but with global distribution, a throughput service-level agreement, and secondary indexes. Table Storage remains useful only for very simple logging or metadata-sidecar scenarios, where Cosmos's request-unit cost would be overkill.

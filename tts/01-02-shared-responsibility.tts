@@ -1,0 +1,13 @@
+Shared responsibility.
+
+Cloud security is not simply Microsoft handles it. It is a division of labour, and the dividing line shifts depending on which service model you choose.
+
+With infrastructure as a service, you own everything inside the virtual machine — the operating system, its patches, the application, the data, and the identity used to log in. Microsoft owns what is underneath: the physical host, the hypervisor, the network fabric, and the building itself.
+
+With platform as a service, Microsoft absorbs the operating system and runtime layer. You still own your code, your data, and your identity configuration.
+
+With software as a service, almost everything becomes Microsoft's responsibility. The only exceptions are your data and your users.
+
+Picture a stack running from the physical host at the bottom up to data and access at the top. As you move from infrastructure to platform to software as a service, the boundary between what Microsoft owns and what you own creeps steadily upward — but two layers never cross over.
+
+Those two layers are always yours, in every model and every service: your data, and the identities you grant access to it. They never leave your side no matter how managed the platform becomes. That is exactly why identity, handled by Entra I-D, and data classification are the first things examined in any Azure security review.

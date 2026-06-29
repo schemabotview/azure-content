@@ -35,7 +35,8 @@
             "azf-svc-paas",
             "azf-svc-iaas"
           ],
-          "focus": "azf-service-models"
+          "focus": "azf-service-models",
+          "audio": "audio/01-01-cloud-service-models.wav"
         },
         {
           "heading": "Shared responsibility",
@@ -45,7 +46,8 @@
             "azf-svc-you",
             "azf-service-models"
           ],
-          "focus": "azf-service-models"
+          "focus": "azf-service-models",
+          "audio": "audio/01-02-shared-responsibility.wav"
         },
         {
           "heading": "Azure Resource Manager — the control plane",
@@ -55,7 +57,8 @@
             "azf-connecting",
             "azf-conn-apis"
           ],
-          "focus": "azf-connecting"
+          "focus": "azf-connecting",
+          "audio": "audio/01-03-azure-resource-manager-the-control-plane.wav"
         },
         {
           "heading": "The resource hierarchy",
@@ -64,7 +67,8 @@
           "highlight": [
             "azf-conn-apis"
           ],
-          "focus": "azf-connecting"
+          "focus": "azf-connecting",
+          "audio": "audio/01-04-the-resource-hierarchy.wav"
         },
         {
           "heading": "Regions, geographies, and availability zones",
@@ -77,7 +81,8 @@
             "azf-az-b",
             "azf-az-c"
           ],
-          "focus": "azf-global-infra"
+          "focus": "azf-global-infra",
+          "audio": "audio/01-05-regions-geographies-and-availability-zones.wav"
         },
         {
           "heading": "Sovereign clouds",
@@ -86,7 +91,8 @@
           "highlight": [
             "azf-global-infra"
           ],
-          "focus": "azf-global-infra"
+          "focus": "azf-global-infra",
+          "audio": "audio/01-06-sovereign-clouds.wav"
         },
         {
           "heading": "Edge and hybrid extensions",
@@ -96,7 +102,8 @@
             "azf-dep-hybrid",
             "azf-dep-private"
           ],
-          "focus": "azf-deployment-models"
+          "focus": "azf-deployment-models",
+          "audio": "audio/01-07-edge-and-hybrid-extensions.wav"
         },
         {
           "heading": "Choosing a region",
@@ -105,7 +112,8 @@
           "highlight": [
             "azf-region"
           ],
-          "focus": "azf-region"
+          "focus": "azf-region",
+          "audio": "audio/01-08-choosing-a-region.wav"
         }
       ]
     },
@@ -123,7 +131,8 @@
           "highlight": [
             "azid-entra-col"
           ],
-          "focus": "azid-entra-col"
+          "focus": "azid-entra-col",
+          "audio": "audio/02-01-microsoft-entra-id.wav"
         },
         {
           "heading": "Users and groups",
@@ -134,7 +143,8 @@
             "azid-groups",
             "azid-guests"
           ],
-          "focus": "azid-human-principals"
+          "focus": "azid-human-principals",
+          "audio": "audio/02-02-users-and-groups.wav"
         },
         {
           "heading": "App registrations, service principals & managed identities",
@@ -146,7 +156,8 @@
             "azid-sys-mi",
             "azid-ua-mi"
           ],
-          "focus": "azid-workload-principals"
+          "focus": "azid-workload-principals",
+          "audio": "audio/02-03-app-registrations-service-principals-managed-identities.wav"
         },
         {
           "heading": "Conditional Access and MFA",
@@ -156,7 +167,8 @@
             "azid-cond-access",
             "azid-pim"
           ],
-          "focus": "azid-signin-plane"
+          "focus": "azid-signin-plane",
+          "audio": "audio/02-04-conditional-access-and-mfa.wav"
         },
         {
           "heading": "External identities — B2B and B2C",
@@ -165,7 +177,8 @@
           "highlight": [
             "azid-b2b"
           ],
-          "focus": "azid-hybrid-sources"
+          "focus": "azid-hybrid-sources",
+          "audio": "audio/02-05-external-identities-b2b-and-b2c.wav"
         },
         {
           "heading": "Hybrid identity — Entra Connect",
@@ -174,7 +187,8 @@
           "highlight": [
             "azid-entra-connect"
           ],
-          "focus": "azid-hybrid-sources"
+          "focus": "azid-hybrid-sources",
+          "audio": "audio/02-06-hybrid-identity-entra-connect.wav"
         },
         {
           "heading": "RBAC — the authorization model",
@@ -185,7 +199,8 @@
             "azid-rbac-principal",
             "azid-rbac-scope"
           ],
-          "focus": "azid-rbac-assign"
+          "focus": "azid-rbac-assign",
+          "audio": "audio/02-07-rbac-the-authorization-model.wav"
         },
         {
           "heading": "Built-in roles and custom roles",
@@ -194,7 +209,8 @@
           "highlight": [
             "azid-rbac-role"
           ],
-          "focus": "azid-rbac-assign"
+          "focus": "azid-rbac-assign",
+          "audio": "audio/02-08-built-in-roles-and-custom-roles.wav"
         },
         {
           "heading": "Azure Policy — declarative guardrails",
@@ -203,7 +219,8 @@
           "highlight": [
             "azid-policy"
           ],
-          "focus": "azid-policy"
+          "focus": "azid-policy",
+          "audio": "audio/02-09-azure-policy-declarative-guardrails.wav"
         },
         {
           "heading": "Policy effects",
@@ -215,7 +232,8 @@
             "azid-pol-modify",
             "azid-pol-dine"
           ],
-          "focus": "azid-policy"
+          "focus": "azid-policy",
+          "audio": "audio/02-10-policy-effects.wav"
         },
         {
           "heading": "Management groups, Blueprints & tags",
@@ -226,7 +244,8 @@
             "azid-mg-platform",
             "azid-mg-workloads"
           ],
-          "focus": "azid-arm-col"
+          "focus": "azid-arm-col",
+          "audio": "audio/02-11-management-groups-blueprints-tags.wav"
         },
         {
           "heading": "Resource locks",
@@ -236,7 +255,8 @@
             "azid-lock-del",
             "azid-lock-ro"
           ],
-          "focus": "azid-lock"
+          "focus": "azid-lock",
+          "audio": "audio/02-12-resource-locks.wav"
         }
       ]
     },
@@ -250,52 +270,62 @@
           "heading": "VM families and sizing",
           "scene": "azure-network-traffic",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/03-01-vm-families-and-sizing.wav"
         },
         {
           "heading": "Images — what the VM boots from",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-02-images-what-the-vm-boots-from.wav"
         },
         {
           "heading": "Pricing models",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-03-pricing-models.wav"
         },
         {
           "heading": "Managed disks",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-04-managed-disks.wav"
         },
         {
           "heading": "NICs and accelerated networking",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-05-nics-and-accelerated-networking.wav"
         },
         {
           "heading": "Proximity Placement Groups",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-06-proximity-placement-groups.wav"
         },
         {
           "heading": "Availability — Sets vs Zones vs Regions",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-07-availability-sets-vs-zones-vs-regions.wav"
         },
         {
           "heading": "VM Scale Sets — fleets, not pets",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-08-vm-scale-sets-fleets-not-pets.wav"
         },
         {
           "heading": "Autoscale, instance protection, rolling upgrades",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-09-autoscale-instance-protection-rolling-upgrades.wav"
         },
         {
           "heading": "Azure Dedicated Host",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/03-10-azure-dedicated-host.wav"
         }
       ]
     },
@@ -309,42 +339,50 @@
           "heading": "App Service plans",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/04-01-app-service-plans.wav"
         },
         {
           "heading": "Slots, domains, TLS, VNet integration",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-02-slots-domains-tls-vnet-integration.wav"
         },
         {
           "heading": "Azure Functions — event-driven code",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-03-azure-functions-event-driven-code.wav"
         },
         {
           "heading": "Container Instances — the quickest container",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-04-container-instances-the-quickest-container.wav"
         },
         {
           "heading": "Azure Kubernetes Service",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-05-azure-kubernetes-service.wav"
         },
         {
           "heading": "Container Apps — Kubernetes without the cluster",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-06-container-apps-kubernetes-without-the-cluster.wav"
         },
         {
           "heading": "Azure Container Registry",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-07-azure-container-registry.wav"
         },
         {
           "heading": "Choosing the right surface",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/04-08-choosing-the-right-surface.wav"
         }
       ]
     },
@@ -358,52 +396,62 @@
           "heading": "The storage account",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/05-01-the-storage-account.wav"
         },
         {
           "heading": "Redundancy — where your bytes live",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-02-redundancy-where-your-bytes-live.wav"
         },
         {
           "heading": "Blob storage",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-03-blob-storage.wav"
         },
         {
           "heading": "Immutability, versioning, soft delete",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-04-immutability-versioning-soft-delete.wav"
         },
         {
           "heading": "SAS tokens and access control",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-05-sas-tokens-and-access-control.wav"
         },
         {
           "heading": "Encryption",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-06-encryption.wav"
         },
         {
           "heading": "Azure Data Lake Storage Gen2",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-07-azure-data-lake-storage-gen2.wav"
         },
         {
           "heading": "Azure Files",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-08-azure-files.wav"
         },
         {
           "heading": "Managed disks (from the storage angle)",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-09-managed-disks-from-the-storage-angle.wav"
         },
         {
           "heading": "Azure NetApp Files",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/05-10-azure-netapp-files.wav"
         }
       ]
     },
@@ -424,7 +472,8 @@
             "aznet-private-1",
             "aznet-private-2"
           ],
-          "focus": "aznet-vnet"
+          "focus": "aznet-vnet",
+          "audio": "audio/06-01-virtual-networks-and-subnets.wav"
         },
         {
           "heading": "NSGs and Application Security Groups",
@@ -436,7 +485,8 @@
             "aznet-asg-1",
             "aznet-asg-2"
           ],
-          "focus": "aznet-private-1"
+          "focus": "aznet-private-1",
+          "audio": "audio/06-02-nsgs-and-application-security-groups.wav"
         },
         {
           "heading": "Routes — system, user-defined, and BGP",
@@ -445,7 +495,8 @@
           "highlight": [
             "aznet-vnet"
           ],
-          "focus": "aznet-vnet"
+          "focus": "aznet-vnet",
+          "audio": "audio/06-03-routes-system-user-defined-and-bgp.wav"
         },
         {
           "heading": "Egress — Azure Firewall, NVA, NAT Gateway",
@@ -454,7 +505,8 @@
           "highlight": [
             "aznet-front-door"
           ],
-          "focus": "aznet-azure-cloud"
+          "focus": "aznet-azure-cloud",
+          "audio": "audio/06-04-egress-azure-firewall-nva-nat-gateway.wav"
         },
         {
           "heading": "VNet peering",
@@ -463,7 +515,8 @@
           "highlight": [
             "aznet-vnet"
           ],
-          "focus": "aznet-vnet"
+          "focus": "aznet-vnet",
+          "audio": "audio/06-05-vnet-peering.wav"
         },
         {
           "heading": "VPN Gateway",
@@ -472,7 +525,8 @@
           "highlight": [
             "aznet-azure-cloud"
           ],
-          "focus": "aznet-azure-cloud"
+          "focus": "aznet-azure-cloud",
+          "audio": "audio/06-06-vpn-gateway.wav"
         },
         {
           "heading": "ExpressRoute",
@@ -481,7 +535,8 @@
           "highlight": [
             "aznet-azure-cloud"
           ],
-          "focus": "aznet-azure-cloud"
+          "focus": "aznet-azure-cloud",
+          "audio": "audio/06-07-expressroute.wav"
         },
         {
           "heading": "Virtual WAN",
@@ -490,7 +545,8 @@
           "highlight": [
             "aznet-azure-cloud"
           ],
-          "focus": "aznet-azure-cloud"
+          "focus": "aznet-azure-cloud",
+          "audio": "audio/06-08-virtual-wan.wav"
         },
         {
           "heading": "Service endpoints vs Private Link",
@@ -499,7 +555,8 @@
           "highlight": [
             "aznet-vnet"
           ],
-          "focus": "aznet-vnet"
+          "focus": "aznet-vnet",
+          "audio": "audio/06-09-service-endpoints-vs-private-link.wav"
         }
       ]
     },
@@ -513,37 +570,44 @@
           "heading": "Azure Load Balancer",
           "scene": "azure-network-traffic",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/07-01-azure-load-balancer.wav"
         },
         {
           "heading": "Application Gateway",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-02-application-gateway.wav"
         },
         {
           "heading": "Azure Front Door",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-03-azure-front-door.wav"
         },
         {
           "heading": "Traffic Manager",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-04-traffic-manager.wav"
         },
         {
           "heading": "Azure CDN — and why it's mostly gone",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-05-azure-cdn-and-why-it-s-mostly-gone.wav"
         },
         {
           "heading": "Choosing the right traffic service",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-06-choosing-the-right-traffic-service.wav"
         },
         {
           "heading": "Azure DNS",
           "scene": "azure-network-traffic",
-          "spine": true
+          "spine": true,
+          "audio": "audio/07-07-azure-dns.wav"
         }
       ]
     },
@@ -557,42 +621,50 @@
           "heading": "Azure SQL Database — the cloud-native PaaS",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/08-01-azure-sql-database-the-cloud-native-paas.wav"
         },
         {
           "heading": "HA, geo-replication, and failover groups",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-02-ha-geo-replication-and-failover-groups.wav"
         },
         {
           "heading": "Azure SQL Managed Instance",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-03-azure-sql-managed-instance.wav"
         },
         {
           "heading": "SQL Server on a VM",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-04-sql-server-on-a-vm.wav"
         },
         {
           "heading": "Azure Database for PostgreSQL and MySQL — Flexible Server",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-05-azure-database-for-postgresql-and-mysql-flexible-server.wav"
         },
         {
           "heading": "Azure Cache for Redis",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-06-azure-cache-for-redis.wav"
         },
         {
           "heading": "Cache patterns",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-07-cache-patterns.wav"
         },
         {
           "heading": "Choosing the right database",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/08-08-choosing-the-right-database.wav"
         }
       ]
     },
@@ -606,47 +678,56 @@
           "heading": "Azure Cosmos DB — the planet-scale NoSQL",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/09-01-azure-cosmos-db-the-planet-scale-nosql.wav"
         },
         {
           "heading": "Partition keys and RUs",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-02-partition-keys-and-rus.wav"
         },
         {
           "heading": "Consistency levels",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-03-consistency-levels.wav"
         },
         {
           "heading": "Global distribution and multi-region writes",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-04-global-distribution-and-multi-region-writes.wav"
         },
         {
           "heading": "Azure Table Storage — and when not to use it",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-05-azure-table-storage-and-when-not-to-use-it.wav"
         },
         {
           "heading": "Azure Synapse Analytics",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-06-azure-synapse-analytics.wav"
         },
         {
           "heading": "Azure Data Factory",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-07-azure-data-factory.wav"
         },
         {
           "heading": "Azure Databricks",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-08-azure-databricks.wav"
         },
         {
           "heading": "HDInsight, Stream Analytics, and the rest",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/09-09-hdinsight-stream-analytics-and-the-rest.wav"
         }
       ]
     },
@@ -660,32 +741,38 @@
           "heading": "Azure Service Bus — enterprise messaging",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/10-01-azure-service-bus-enterprise-messaging.wav"
         },
         {
           "heading": "Azure Event Grid — pub-sub for system events",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/10-02-azure-event-grid-pub-sub-for-system-events.wav"
         },
         {
           "heading": "Azure Event Hubs — big-data streaming",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/10-03-azure-event-hubs-big-data-streaming.wav"
         },
         {
           "heading": "Choosing between Service Bus, Event Grid, Event Hubs",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/10-04-choosing-between-service-bus-event-grid-event-hubs.wav"
         },
         {
           "heading": "Azure Logic Apps",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/10-05-azure-logic-apps.wav"
         },
         {
           "heading": "Azure API Management",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/10-06-azure-api-management.wav"
         }
       ]
     },
@@ -699,32 +786,38 @@
           "heading": "Azure Key Vault",
           "scene": "azure-identity-governance",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/11-01-azure-key-vault.wav"
         },
         {
           "heading": "Managed Identities — secret-less auth",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/11-02-managed-identities-secret-less-auth.wav"
         },
         {
           "heading": "Microsoft Defender for Cloud",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/11-03-microsoft-defender-for-cloud.wav"
         },
         {
           "heading": "Microsoft Sentinel",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/11-04-microsoft-sentinel.wav"
         },
         {
           "heading": "DDoS Protection",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/11-05-ddos-protection.wav"
         },
         {
           "heading": "Web Application Firewalls — positioning",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/11-06-web-application-firewalls-positioning.wav"
         }
       ]
     },
@@ -738,37 +831,44 @@
           "heading": "Azure Monitor — the umbrella",
           "scene": "azure-identity-governance",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/12-01-azure-monitor-the-umbrella.wav"
         },
         {
           "heading": "Log Analytics workspaces & KQL",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-02-log-analytics-workspaces-kql.wav"
         },
         {
           "heading": "Diagnostic Settings, Activity Log, Resource Logs",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-03-diagnostic-settings-activity-log-resource-logs.wav"
         },
         {
           "heading": "Application Insights",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-04-application-insights.wav"
         },
         {
           "heading": "Alerts and action groups",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-05-alerts-and-action-groups.wav"
         },
         {
           "heading": "Workbooks and dashboards",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-06-workbooks-and-dashboards.wav"
         },
         {
           "heading": "Azure Advisor and Service Health",
           "scene": "azure-identity-governance",
-          "spine": true
+          "spine": true,
+          "audio": "audio/12-07-azure-advisor-and-service-health.wav"
         }
       ]
     },
@@ -782,42 +882,50 @@
           "heading": "Azure DevOps vs GitHub Actions",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/13-01-azure-devops-vs-github-actions.wav"
         },
         {
           "heading": "Service connections and OIDC federation",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-02-service-connections-and-oidc-federation.wav"
         },
         {
           "heading": "Bicep and ARM templates",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-03-bicep-and-arm-templates.wav"
         },
         {
           "heading": "Deployment strategies",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-04-deployment-strategies.wav"
         },
         {
           "heading": "Azure Backup",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-05-azure-backup.wav"
         },
         {
           "heading": "Azure Site Recovery",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-06-azure-site-recovery.wav"
         },
         {
           "heading": "HA and DR patterns",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-07-ha-and-dr-patterns.wav"
         },
         {
           "heading": "Migration — Azure Migrate, DMS, Data Box",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/13-08-migration-azure-migrate-dms-data-box.wav"
         }
       ]
     },
@@ -831,57 +939,68 @@
           "heading": "The Well-Architected Framework — five pillars",
           "scene": "azure-fundamentals",
           "spine": true,
-          "role": "hook"
+          "role": "hook",
+          "audio": "audio/14-01-the-well-architected-framework-five-pillars.wav"
         },
         {
           "heading": "Reliability — the concrete checklist",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-02-reliability-the-concrete-checklist.wav"
         },
         {
           "heading": "Security — the concrete checklist",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-03-security-the-concrete-checklist.wav"
         },
         {
           "heading": "Cost Optimization — the concrete checklist",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-04-cost-optimization-the-concrete-checklist.wav"
         },
         {
           "heading": "Operational Excellence — the concrete checklist",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-05-operational-excellence-the-concrete-checklist.wav"
         },
         {
           "heading": "Performance Efficiency — the concrete checklist",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-06-performance-efficiency-the-concrete-checklist.wav"
         },
         {
           "heading": "Cost Management & Billing",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-07-cost-management-billing.wav"
         },
         {
           "heading": "AZ-104 blueprint — where each notebook fits",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-08-az-104-blueprint-where-each-notebook-fits.wav"
         },
         {
           "heading": "Reading an Azure scenario question",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-09-reading-an-azure-scenario-question.wav"
         },
         {
           "heading": "Distractor patterns to recognise",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-10-distractor-patterns-to-recognise.wav"
         },
         {
           "heading": "Study plan",
           "scene": "azure-fundamentals",
-          "spine": true
+          "spine": true,
+          "audio": "audio/14-11-study-plan.wav"
         }
       ]
     }
